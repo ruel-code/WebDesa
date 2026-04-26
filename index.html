@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desa Plaosan - Kecamatan Krucil, Kabupaten Probolinggo</title>
+    <meta name="description" content="Website Resmi Profil Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo. Informasi publik, layanan mandiri, dan potensi desa.">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'plaosan-green': '#16a34a',
+                        'plaosan-dark': '#14532d',
+                        'plaosan-gold': '#ca8a04',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+</head>
+<body class="font-poppins bg-white text-gray-800">
+
+    <!-- 1. Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://picsum.photos/id/191/200/200" alt="Logo Desa" class="h-10 w-10 rounded-full object-cover">
+                <div class="leading-tight">
+                    <span class="block text-lg font-bold text-white tracking-wider nav-logo-text">DESA PLAOSAN</span>
+                    <span class="block text-xs text-white opacity-80 nav-logo-sub">Kec. Krucil, Probolinggo</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden lg:flex items-center gap-8 text-white font-medium">
+                <li><a href="#hero" class="hover:text-plaosan-gold transition-colors">Beranda</a></li>
+                <li><a href="#profil" class="hover:text-plaosan-gold transition-colors">Profil</a></li>
+                <li><a href="#pemerintahan" class="hover:text-plaosan-gold transition-colors">Pemerintahan</a></li>
+                <li><a href="#potensi" class="hover:text-plaosan-gold transition-colors">Potensi</a></li>
+                <li><a href="#galeri" class="hover:text-plaosan-gold transition-colors">Galeri</a></li>
+                <li><a href="#layanan" class="bg-plaosan-gold text-white px-5 py-2 rounded-full hover:bg-yellow-700 transition-all">Layanan</a></li>
+            </ul>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="lg:hidden text-white text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-plaosan-green translate-x-full transition-transform duration-300 lg:hidden flex flex-col items-center justify-center gap-8 text-white text-xl font-semibold z-[60]">
+            <button id="close-btn" class="absolute top-6 right-6 text-3xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#hero" class="mobile-link">Beranda</a>
+            <a href="#profil" class="mobile-link">Profil</a>
+            <a href="#pemerintahan" class="mobile-link">Pemerintahan</a>
+            <a href="#potensi" class="mobile-link">Potensi</a>
+            <a href="#galeri" class="mobile-link">Galeri</a>
+            <a href="#layanan" class="mobile-link bg-plaosan-gold px-8 py-3 rounded-full">Layanan</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <header id="hero" class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+        <img src="https://picsum.photos/id/10/1920/1080" alt="Pegunungan Krucil" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl reveal">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Selamat Datang di <span class="text-plaosan-gold">Desa Plaosan</span></h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90 leading-relaxed italic">"Harmoni Alam, Sejahtera Masyarakat, Mandiri dalam Budaya di Lereng Argopuro"</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#profil" class="bg-plaosan-green hover:bg-plaosan-dark text-white px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">Jelajahi Desa</a>
+                <a href="#peta" class="bg-white/20 backdrop-blur-md hover:bg-white/30 border border-white/50 px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">Lihat Peta</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 animate-bounce">
+            <a href="#profil" class="text-white text-2xl"><i class="fa-solid fa-chevron-down"></i></a>
+        </div>
+    </header>
+
+    <!-- 3. Profil Desa -->
+    <section id="profil" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Profil Desa</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-4 text-plaosan-dark">Sejarah Singkat</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Desa Plaosan merupakan salah satu desa di wilayah Kecamatan Krucil yang terletak di kaki Pegunungan Argopuro. Nama "Plaosan" diyakini berasal dari kata lokal yang merujuk pada ketenangan dan kesejukan udara di wilayah ini. Sejak zaman dahulu, masyarakat Plaosan dikenal sebagai masyarakat yang agraris dan sangat menjunjung tinggi nilai gotong royong.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-plaosan-green">
+                            <h4 class="font-bold text-plaosan-green">Visi</h4>
+                            <p class="text-sm text-gray-500">Mewujudkan Desa Plaosan yang Mandiri, Sejahtera, dan Berakhlak Mulia.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-plaosan-gold">
+                            <h4 class="font-bold text-plaosan-gold">Misi</h4>
+                            <p class="text-sm text-gray-500">Meningkatkan pelayanan publik dan optimalisasi potensi SDA berkelanjutan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <img src="https://picsum.photos/id/101/800/600" alt="Suasana Desa" class="rounded-2xl shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 bg-plaosan-green text-white p-6 rounded-2xl hidden md:block">
+                        <span class="text-4xl font-bold block">15+</span>
+                        <span class="text-sm">Tahun Pengabdian</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center group hover:bg-plaosan-green hover:text-white transition-all">
+                    <i class="fa-solid fa-users text-4xl text-plaosan-green mb-4 group-hover:text-white"></i>
+                    <h4 class="text-3xl font-bold mb-1">3.450</h4>
+                    <p class="text-sm opacity-70">Penduduk</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center group hover:bg-plaosan-green hover:text-white transition-all">
+                    <i class="fa-solid fa-map-location-dot text-4xl text-plaosan-green mb-4 group-hover:text-white"></i>
+                    <h4 class="text-3xl font-bold mb-1">12.5</h4>
+                    <p class="text-sm opacity-70">Luas Wilayah (Km²)</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center group hover:bg-plaosan-green hover:text-white transition-all">
+                    <i class="fa-solid fa-house-chimney text-4xl text-plaosan-green mb-4 group-hover:text-white"></i>
+                    <h4 class="text-3xl font-bold mb-1">850</h4>
+                    <p class="text-sm opacity-70">Kepala Keluarga</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center group hover:bg-plaosan-green hover:text-white transition-all">
+                    <i class="fa-solid fa-mountain-sun text-4xl text-plaosan-green mb-4 group-hover:text-white"></i>
+                    <h4 class="text-3xl font-bold mb-1">750</h4>
+                    <p class="text-sm opacity-70">Mdpl Ketinggian</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Struktur Pemerintahan -->
+    <section id="pemerintahan" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Struktur Pemerintahan</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+                <p class="text-gray-500 mt-4">Perangkat desa yang siap melayani masyarakat Plaosan</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Kepala Desa -->
+                <div class="reveal group">
+                    <div class="bg-gray-100 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:-translate-y-2">
+                        <img src="https://i.pravatar.cc/300?u=1" alt="Kepala Desa" class="w-full h-72 object-cover grayscale group-hover:grayscale-0 transition-all">
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-plaosan-dark">H. Ahmad Fauzi</h4>
+                            <p class="text-plaosan-gold font-medium">Kepala Desa</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sekdes -->
+                <div class="reveal group">
+                    <div class="bg-gray-100 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:-translate-y-2">
+                        <img src="https://i.pravatar.cc/300?u=2" alt="Sekretaris Desa" class="w-full h-72 object-cover grayscale group-hover:grayscale-0 transition-all">
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-plaosan-dark">Bambang Susanto</h4>
+                            <p class="text-plaosan-gold font-medium">Sekretaris Desa</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kaur Keuangan -->
+                <div class="reveal group">
+                    <div class="bg-gray-100 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:-translate-y-2">
+                        <img src="https://i.pravatar.cc/300?u=3" alt="Bendahara" class="w-full h-72 object-cover grayscale group-hover:grayscale-0 transition-all">
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-plaosan-dark">Siti Aminah</h4>
+                            <p class="text-plaosan-gold font-medium">Bendahara Desa</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kadus -->
+                <div class="reveal group">
+                    <div class="bg-gray-100 rounded-2xl overflow-hidden shadow-lg transition-transform group-hover:-translate-y-2">
+                        <img src="https://i.pravatar.cc/300?u=4" alt="Kaur Pembangunan" class="w-full h-72 object-cover grayscale group-hover:grayscale-0 transition-all">
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-plaosan-dark">Joko Widodo</h4>
+                            <p class="text-plaosan-gold font-medium">Kaur Pembangunan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Potensi Desa -->
+    <section id="potensi" class="py-20 bg-plaosan-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-2">Potensi Desa</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+                <p class="opacity-80 mt-4">Kekayaan alam dan kreativitas warga Plaosan</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Wisata -->
+                <div class="reveal bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:border-plaosan-gold transition-all">
+                    <div class="w-16 h-16 bg-plaosan-gold rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fa-solid fa-tent-arrows-down"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">Wisata Alam</h4>
+                    <p class="opacity-70 leading-relaxed">Keindahan lereng pegunungan dengan udara segar dan camping ground yang asri bagi pecinta alam.</p>
+                </div>
+                <!-- Pertanian -->
+                <div class="reveal bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:border-plaosan-gold transition-all">
+                    <div class="w-16 h-16 bg-plaosan-gold rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">Pertanian Kopi</h4>
+                    <p class="opacity-70 leading-relaxed">Penghasil kopi Robusta dan Arabika berkualitas tinggi dengan cita rasa khas pegunungan Krucil.</p>
+                </div>
+                <!-- UMKM -->
+                <div class="reveal bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:border-plaosan-gold transition-all">
+                    <div class="w-16 h-16 bg-plaosan-gold rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">UMKM Kreatif</h4>
+                    <p class="opacity-70 leading-relaxed">Produksi kerajinan tangan dan olahan makanan lokal yang menjadi oleh-oleh khas Desa Plaosan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Galeri Foto -->
+    <section id="galeri" class="py-20 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Galeri Desa</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper mySwiper reveal">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/13/800/600" alt="Galeri 1" class="w-full transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="text-white border-2 border-white px-6 py-2 rounded-full">Lihat Detail</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/14/800/600" alt="Galeri 2" class="w-full transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="swiper-slide rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/15/800/600" alt="Galeri 3" class="w-full transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="swiper-slide rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/16/800/600" alt="Galeri 4" class="w-full transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="swiper-slide rounded-2xl overflow-hidden group">
+                        <img src="https://picsum.photos/id/17/800/600" alt="Galeri 5" class="w-full transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next !text-plaosan-green"></div>
+                <div class="swiper-button-prev !text-plaosan-green"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Berita & Pengumuman -->
+    <section id="berita" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Berita & Pengumuman</h2>
+                    <div class="w-20 h-1 bg-plaosan-gold"></div>
+                </div>
+                <a href="#" class="text-plaosan-green font-semibold mt-4 md:mt-0 flex items-center gap-2 hover:gap-4 transition-all">Lihat Semua Berita <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Berita 1 -->
+                <article class="reveal bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/id/20/600/400" alt="Berita 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-plaosan-green text-white text-xs font-bold px-3 py-1 rounded-full">Kegiatan</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <i class="fa-regular fa-calendar"></i> 25 April 2024
+                            <i class="fa-regular fa-user ml-2"></i> Admin
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-plaosan-green transition-colors">Musrenbang Desa Plaosan Tahun Anggaran 2025</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Rapat pembahasan rencana kerja pembangunan desa (RKPDes) yang melibatkan seluruh elemen masyarakat...</p>
+                        <a href="#" class="font-bold text-sm text-plaosan-dark border-b-2 border-plaosan-gold inline-block">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                <!-- Berita 2 -->
+                <article class="reveal bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/id/21/600/400" alt="Berita 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-plaosan-gold text-white text-xs font-bold px-3 py-1 rounded-full">Info</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <i class="fa-regular fa-calendar"></i> 22 April 2024
+                            <i class="fa-regular fa-user ml-2"></i> Admin
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-plaosan-green transition-colors">Peluncuran Digitalisasi Layanan Surat Desa Plaosan</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Warga kini dapat mengajukan permohonan surat-menyurat secara online melalui aplikasi baru...</p>
+                        <a href="#" class="font-bold text-sm text-plaosan-dark border-b-2 border-plaosan-gold inline-block">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                <!-- Berita 3 -->
+                <article class="reveal bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/id/22/600/400" alt="Berita 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">Wisata</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <i class="fa-regular fa-calendar"></i> 18 April 2024
+                            <i class="fa-regular fa-user ml-2"></i> Admin
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-plaosan-green transition-colors">Panen Raya Kopi Arabika Krucil di Lahan Desa</h4>
+                        <p class="text-gray-500 text-sm line-clamp-3 mb-4">Momen panen raya kopi yang dihadiri oleh Bupati Probolinggo untuk memajukan ekonomi lokal...</p>
+                        <a href="#" class="font-bold text-sm text-plaosan-dark border-b-2 border-plaosan-gold inline-block">Baca Selengkapnya</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Layanan Administrasi (Accordion) -->
+    <section id="layanan" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Layanan Administrasi</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+                <p class="text-gray-500 mt-4">Informasi persyaratan pengurusan surat di kantor desa</p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- Item 1 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="text-lg font-bold text-plaosan-dark">Surat Keterangan Tidak Mampu (SKTM)</span>
+                        <i class="fa-solid fa-plus transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-8 pb-6 border-t border-gray-100 pt-6">
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Fotokopi KTP & Kartu Keluarga (KK)</li>
+                            <li>Surat Pengantar dari Ketua RT/RW</li>
+                            <li>Surat Pernyataan Tidak Mampu dari yang bersangkutan</li>
+                            <li>Foto Rumah (Tampak Depan)</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="text-lg font-bold text-plaosan-dark">Surat Keterangan Usaha (SKU)</span>
+                        <i class="fa-solid fa-plus transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-8 pb-6 border-t border-gray-100 pt-6">
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Fotokopi KTP Pemohon</li>
+                            <li>Surat Pengantar RT/RW</li>
+                            <li>Foto Tempat Usaha atau Produk</li>
+                            <li>Surat Pernyataan Kepemilikan Usaha</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="accordion-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="text-lg font-bold text-plaosan-dark">Pengurusan Surat Domisili</span>
+                        <i class="fa-solid fa-plus transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-8 pb-6 border-t border-gray-100 pt-6">
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Fotokopi KTP & KK</li>
+                            <li>Surat Pengantar RT/RW</li>
+                            <li>Surat Keterangan Pindah (bagi warga baru)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Peta Lokasi -->
+    <section id="peta" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-plaosan-green mb-2">Peta Lokasi</h2>
+                <div class="w-20 h-1 bg-plaosan-gold mx-auto"></div>
+                <p class="text-gray-500 mt-4">Kunjungi kantor kami di Desa Plaosan, Krucil</p>
+            </div>
+            
+            <div id="map" class="h-[500px] rounded-3xl shadow-2xl border-8 border-white reveal"></div>
+        </div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-plaosan-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://picsum.photos/id/191/200/200" alt="Logo" class="h-12 w-12 rounded-full object-cover">
+                        <div class="leading-tight">
+                            <span class="block text-xl font-bold text-white tracking-wider">DESA PLAOSAN</span>
+                            <span class="block text-xs opacity-70">Kabupaten Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="opacity-70 leading-relaxed mb-6">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-plaosan-gold transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-plaosan-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-plaosan-gold transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 border-b-2 border-plaosan-gold inline-block">Tautan Cepat</h4>
+                    <ul class="space-y-4 opacity-70">
+                        <li><a href="#hero" class="hover:text-plaosan-gold transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="hover:text-plaosan-gold transition-colors">Profil Desa</a></li>
+                        <li><a href="#pemerintahan" class="hover:text-plaosan-gold transition-colors">Struktur Desa</a></li>
+                        <li><a href="#potensi" class="hover:text-plaosan-gold transition-colors">Potensi & UMKM</a></li>
+                        <li><a href="#layanan" class="hover:text-plaosan-gold transition-colors">Layanan Publik</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 border-b-2 border-plaosan-gold inline-block">Kontak Kami</h4>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-location-dot text-plaosan-gold mt-1"></i>
+                            <span class="opacity-70">Jl. Raya Krucil No. 123, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur 67288</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-phone text-plaosan-gold mt-1"></i>
+                            <span class="opacity-70">(0335) 456-7890</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fa-solid fa-envelope text-plaosan-gold mt-1"></i>
+                            <span class="opacity-70">info@plaosan-probolinggo.desa.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-10 text-center text-sm opacity-50">
+                <p>&copy; 2024 Pemerintah Desa Plaosan. All rights reserved. | Designed for Krucil Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/swiper-init.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
