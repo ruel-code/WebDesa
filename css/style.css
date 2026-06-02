@@ -238,13 +238,11 @@ h1, h2, h3, h4, h5 {
 }
 
 .navbar.scrolled {
-  background: var(--color-primary-dark);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: var(--space-sm) 0;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
-}
-
-.navbar:not(.scrolled) {
-  background: transparent;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08);
 }
 
 .navbar-inner {
@@ -258,12 +256,6 @@ h1, h2, h3, h4, h5 {
   align-items: center;
   gap: var(--space-sm);
   z-index: 1001;
-}
-
-.logo-img {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
 }
 
 .logo-icon {
@@ -310,11 +302,11 @@ h1, h2, h3, h4, h5 {
 }
 
 .navbar.scrolled .logo-title {
-  color: #fff;
+  color: var(--color-primary-dark);
 }
 
 .navbar.scrolled .logo-sub {
-  color: rgba(255,255,255,0.75);
+  color: var(--color-text-secondary);
 }
 
 .nav-menu {
@@ -339,7 +331,7 @@ h1, h2, h3, h4, h5 {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--color-primary-light);
+  background: var(--color-primary);
   transition: width var(--transition-base);
   border-radius: var(--radius-full);
 }
@@ -351,16 +343,16 @@ h1, h2, h3, h4, h5 {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--color-primary-lighter);
+  color: var(--color-primary);
 }
 
 .navbar.scrolled .nav-link {
-  color: rgba(255,255,255,0.85);
+  color: var(--color-text-primary);
 }
 
 .navbar.scrolled .nav-link:hover,
 .navbar.scrolled .nav-link.active {
-  color: var(--color-primary-lighter);
+  color: var(--color-primary);
 }
 
 .nav-cta {
@@ -387,7 +379,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .navbar.scrolled .hamburger {
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 /* Mobile Drawer */
@@ -485,7 +477,7 @@ h1, h2, h3, h4, h5 {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 100%), url('../img/background.png') center/cover no-repeat;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
   overflow: hidden;
   padding: 120px 0 80px;
 }
