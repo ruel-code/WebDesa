@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lacak Status Pengajuan — Desa Plaosan</title>
+    <meta name="description" content="Lacak status pengajuan surat online Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav id="navbar" class="navbar" role="navigation" aria-label="Navigasi utama">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                    <i data-lucide="mountain"></i>
+                    <i data-lucide="tree-pine" class="logo-tree"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Desa Plaosan</span>
+                    <span class="logo-sub">Kec. Krucil, Kab. Probolinggo</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="profil.html" class="nav-link">Profil</a></li>
+                <li><a href="layanan.html" class="nav-link active">Layanan</a></li>
+                <li><a href="anggaran.html" class="nav-link">Anggaran</a></li>
+                <li><a href="berita.html" class="nav-link">Berita</a></li>
+                <li><a href="index.html#pengaduan" class="nav-link">Pengaduan</a></li>
+                <li><a href="layanan.html" class="btn btn-primary btn-sm nav-cta">Masuk Layanan</a></li>
+            </ul>
+
+            <button id="hamburger" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button id="closeDrawer" class="drawer-close" aria-label="Tutup menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="index.html" class="drawer-link">Beranda</a></li>
+            <li><a href="profil.html" class="drawer-link">Profil</a></li>
+            <li><a href="layanan.html" class="drawer-link active">Layanan</a></li>
+            <li><a href="anggaran.html" class="drawer-link">Anggaran</a></li>
+            <li><a href="berita.html" class="drawer-link">Berita</a></li>
+            <li><a href="index.html#pengaduan" class="drawer-link">Pengaduan</a></li>
+            <li><a href="layanan.html" class="btn btn-primary w-full text-center">Masuk Layanan</a></li>
+        </ul>
+    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <a href="layanan.html">Layanan Administrasi</a>
+            <span>/</span>
+            <span>Lacak Status</span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO (MINI) ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Lacak Status Pengajuan</h1>
+            <p>Masukkan nomor tiket untuk melihat status surat Anda</p>
+        </div>
+    </section>
+
+    <!-- ===== SECTION B: FORM CEK TIKET ===== -->
+    <section class="section" id="sectionCek">
+        <div class="container">
+            <div class="track-card fade-in" style="max-width:520px; margin:0 auto;">
+                <div class="form-group">
+                    <label for="tiketInput">Nomor Tiket</label>
+                    <input type="text" id="tiketInput" placeholder="PLO-2025-XXXX" style="font-family:monospace; text-transform:uppercase;">
+                </div>
+                <button id="btnCek" class="btn btn-primary w-full" style="justify-content:center;">
+                    <i data-lucide="search" size="18"></i>
+                    Cek Status
+                </button>
+                <div id="trackError" class="track-error" hidden>
+                    <i data-lucide="alert-circle" size="16"></i>
+                    Tiket tidak ditemukan. Periksa kembali nomor tiket Anda.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION C: HASIL TRACKING (hidden) ===== -->
+    <section class="section" id="sectionHasil" hidden>
+        <div class="container">
+
+            <!-- Card Header Info -->
+            <div class="track-card fade-in" id="infoCard">
+                <div class="track-info-grid">
+                    <div class="track-info-item">
+                        <span class="track-label">Nomor Tiket</span>
+                        <span class="track-value" id="infoId" style="font-family:monospace;"></span>
+                    </div>
+                    <div class="track-info-item">
+                        <span class="track-label">Jenis Surat</span>
+                        <span class="track-value" id="infoJenis"></span>
+                    </div>
+                    <div class="track-info-item">
+                        <span class="track-label">Nama Pemohon</span>
+                        <span class="track-value" id="infoNama"></span>
+                    </div>
+                    <div class="track-info-item">
+                        <span class="track-label">Tanggal Pengajuan</span>
+                        <span class="track-value" id="infoTanggal"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="track-status-badge fade-in" id="statusBadgeContainer">
+                <div class="badge badge-lg" id="statusBadge"></div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="track-card fade-in" id="timelineCard">
+                <h3 class="track-section-title">Progres Pengajuan</h3>
+                <div class="timeline" id="timelineContainer"></div>
+            </div>
+
+            <!-- Catatan Admin -->
+            <div class="track-card track-note fade-in" id="catatanCard" hidden>
+                <i data-lucide="info" size="18" style="color:var(--color-info); flex-shrink:0;"></i>
+                <div>
+                    <strong>Catatan dari petugas:</strong>
+                    <p id="catatanText"></p>
+                </div>
+            </div>
+
+            <!-- Download PDF / WA Buttons -->
+            <div class="track-actions fade-in" id="trackActions" hidden>
+                <button id="btnDownloadPdf" class="btn btn-success btn-lg" style="justify-content:center;">
+                    <i data-lucide="download" size="20"></i>
+                    Unduh Surat Digital (PDF)
+                </button>
+                <button id="btnWaNotif" class="btn btn-outline-success btn-lg" style="justify-content:center;">
+                    <i data-lucide="message-circle" size="20"></i>
+                    Kirim Ulang Notifikasi WA
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== SECTION D: ADMIN PANEL (hidden) ===== -->
+    <section class="section" id="sectionAdmin" hidden>
+        <div class="container">
+            <div class="admin-header">
+                <i data-lucide="shield" size="20"></i>
+                <span>Panel Admin — Semua Pengajuan</span>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-filter="semua">Semua</button>
+                <button class="admin-tab" data-filter="diproses">Diproses</button>
+                <button class="admin-tab" data-filter="selesai">Selesai</button>
+                <button class="admin-tab" data-filter="ditolak">Ditolak</button>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table" id="adminTable">
+                    <thead>
+                        <tr>
+                            <th>Tiket</th>
+                            <th>Nama</th>
+                            <th>Jenis Surat</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="admin-tools">
+                <button id="btnHapusSemua" class="btn btn-outline" style="border-color:var(--color-danger);color:var(--color-danger);justify-content:center;">
+                    <i data-lucide="trash-2" size="16"></i>
+                    Hapus Semua Data
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in">
+                    <div class="footer-brand">
+                        <div class="logo-icon" style="width:40px;height:40px;">
+                            <i data-lucide="mountain" size="20"></i>
+                            <i data-lucide="tree-pine" size="20" style="position:absolute;bottom:-2px;right:-4px;"></i>
+                        </div>
+                        <div>
+                            <span class="footer-brand-title">Desa Plaosan</span>
+                            <span class="footer-brand-sub">Kec. Krucil, Kab. Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="footer-sosmed">
+                        <a href="#" class="sosmed-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Profil Desa</h4>
+                    <ul class="footer-links">
+                        <li><a href="profil.html">Sejarah</a></li>
+                        <li><a href="profil.html">Visi &amp; Misi</a></li>
+                        <li><a href="profil.html#struktur-perangkat">Perangkat Desa</a></li>
+                        <li><a href="peta.html">Peta Desa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="layanan.html">Surat Domisili</a></li>
+                        <li><a href="layanan.html">SKTM</a></li>
+                        <li><a href="layanan.html">Surat Pengantar</a></li>
+                        <li><a href="layanan.html">Surat Kelahiran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="berita.html">Pengumuman</a></li>
+                        <li><a href="anggaran.html">Anggaran</a></li>
+                        <li><a href="#">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i data-lucide="map-pin" size="16"></i> Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</li>
+                        <li><i data-lucide="clock" size="16"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                        <li><i data-lucide="phone" size="16"></i> (0335) 456-7890</li>
+                        <li><i data-lucide="mail" size="16"></i> info@plaosan-probolinggo.desa.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pemerintah Desa Plaosan, Kec. Krucil, Kab. Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        /* ===== INLINE STYLES ===== */
+        (function() {
+            var css = document.createElement('style');
+            css.textContent = `
+                /* Breadcrumb */
+                .breadcrumb {
+                    padding: 16px 0;
+                    margin-top: 72px;
+                    background: var(--color-bg-secondary);
+                    border-bottom: 1px solid var(--color-border);
+                    font-size: 0.85rem;
+                }
+                .breadcrumb .container {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+                .breadcrumb a {
+                    color: var(--color-primary);
+                    font-weight: 500;
+                }
+                .breadcrumb a:hover {
+                    text-decoration: underline;
+                }
+                .breadcrumb span {
+                    color: var(--color-text-muted);
+                }
+                .breadcrumb span:last-child {
+                    color: var(--color-text-secondary);
+                }
+
+                /* Page Hero Mini */
+                .page-hero {
+                    background: var(--color-primary-lighter);
+                    padding: 48px 0;
+                    text-align: center;
+                }
+                .page-hero h1 {
+                    font-size: 1.75rem;
+                    color: var(--color-primary-dark);
+                    margin-bottom: 8px;
+                }
+                .page-hero p {
+                    font-size: 1rem;
+                    color: var(--color-text-secondary);
+                    max-width: 480px;
+                    margin: 0 auto;
+                }
+
+                /* Track Card */
+                .track-card {
+                    background: #fff;
+                    border-radius: var(--radius-lg);
+                    border: 1px solid var(--color-border);
+                    padding: var(--space-xl);
+                    margin-bottom: var(--space-lg);
+                }
+                .track-error {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-top: var(--space-md);
+                    padding: 12px 16px;
+                    background: #FDE8E8;
+                    color: var(--color-danger);
+                    border-radius: var(--radius-md);
+                    font-size: 0.9rem;
+                }
+
+                /* Info Grid */
+                .track-info-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: var(--space-lg);
+                }
+                @media (max-width: 480px) {
+                    .track-info-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+                .track-label {
+                    display: block;
+                    font-size: 0.8rem;
+                    color: var(--color-text-muted);
+                    margin-bottom: 4px;
+                }
+                .track-value {
+                    display: block;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    color: var(--color-text-primary);
+                }
+
+                /* Status Badge Large */
+                .track-status-badge {
+                    text-align: center;
+                    margin-bottom: var(--space-lg);
+                }
+                .track-status-badge .badge {
+                    font-size: 1.05rem;
+                    padding: 12px 28px;
+                    border-radius: var(--radius-lg);
+                }
+                .badge-lg {
+                    font-size: 1.05rem;
+                    padding: 12px 28px;
+                    border-radius: var(--radius-lg);
+                }
+                .badge-warning {
+                    background: #FFF8E1;
+                    color: var(--color-warning);
+                    border: 1px solid #FFE082;
+                }
+                .badge-success {
+                    background: #E8F5E9;
+                    color: #1B5E20;
+                    border: 1px solid #A5D6A7;
+                }
+                .badge-danger {
+                    background: #FDE8E8;
+                    color: var(--color-danger);
+                    border: 1px solid #F5A8A8;
+                }
+
+                /* Timeline */
+                .track-section-title {
+                    font-size: 1.1rem;
+                    color: var(--color-primary-dark);
+                    margin-bottom: var(--space-lg);
+                }
+                .timeline {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0;
+                }
+                .timeline-item {
+                    display: flex;
+                    gap: var(--space-md);
+                    position: relative;
+                }
+                .timeline-dot-col {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    width: 24px;
+                    flex-shrink: 0;
+                }
+                .timeline-dot {
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 50%;
+                    flex-shrink: 0;
+                    z-index: 1;
+                    border: 3px solid #D1D5DB;
+                    background: #fff;
+                    transition: border-color var(--transition-base), background var(--transition-base);
+                }
+                .timeline-dot.green {
+                    border-color: var(--color-primary);
+                    background: var(--color-primary);
+                }
+                .timeline-dot.red {
+                    border-color: var(--color-danger);
+                    background: var(--color-danger);
+                }
+                .timeline-dot.gray {
+                    border-color: #D1D5DB;
+                    background: #F3F4F6;
+                }
+                .timeline-line {
+                    width: 2px;
+                    flex: 1;
+                    min-height: 32px;
+                    background: #E5E7EB;
+                    transition: background var(--transition-base);
+                }
+                .timeline-line.green {
+                    background: var(--color-primary);
+                }
+                .timeline-line.red {
+                    background: var(--color-danger);
+                }
+                .timeline-line.gray {
+                    background: #E5E7EB;
+                }
+                .timeline-item:last-child .timeline-line {
+                    display: none;
+                }
+                .timeline-content {
+                    padding-bottom: var(--space-xl);
+                    flex: 1;
+                }
+                .timeline-item:last-child .timeline-content {
+                    padding-bottom: 0;
+                }
+                .timeline-title {
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    color: var(--color-text-primary);
+                }
+                .timeline-date {
+                    font-size: 0.82rem;
+                    color: var(--color-text-muted);
+                    margin-top: 2px;
+                }
+
+                /* Catatan Admin */
+                .track-note {
+                    background: #E8F0FE;
+                    border-left: 4px solid var(--color-info);
+                    display: flex;
+                    gap: var(--space-md);
+                    align-items: flex-start;
+                }
+                .track-note strong {
+                    display: block;
+                    font-size: 0.9rem;
+                    margin-bottom: 4px;
+                }
+                .track-note p {
+                    font-size: 0.88rem;
+                    color: var(--color-text-secondary);
+                    line-height: 1.6;
+                }
+
+                /* Track Actions */
+                .track-actions {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--space-md);
+                    margin-top: var(--space-lg);
+                }
+                @media (min-width: 600px) {
+                    .track-actions {
+                        flex-direction: row;
+                        justify-content: center;
+                    }
+                }
+                .btn-success {
+                    background: #1B5E20;
+                    color: #fff;
+                }
+                .btn-success:hover {
+                    background: #2E7D32;
+                    box-shadow: 0 4px 12px rgba(27,94,32,0.3);
+                }
+                .btn-outline-success {
+                    background: transparent;
+                    color: #1B5E20;
+                    border: 2px solid #1B5E20;
+                }
+                .btn-outline-success:hover {
+                    background: #1B5E20;
+                    color: #fff;
+                }
+
+                /* Admin Panel */
+                .admin-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    background: var(--color-primary-dark);
+                    color: #fff;
+                    padding: var(--space-md) var(--space-lg);
+                    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                    font-weight: 600;
+                    font-size: 1rem;
+                }
+                .admin-tabs {
+                    display: flex;
+                    gap: 4px;
+                    background: var(--color-bg-secondary);
+                    padding: var(--space-sm) var(--space-md);
+                    border-left: 1px solid var(--color-border);
+                    border-right: 1px solid var(--color-border);
+                    overflow-x: auto;
+                }
+                .admin-tab {
+                    padding: 8px 18px;
+                    border: none;
+                    background: transparent;
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    color: var(--color-text-secondary);
+                    cursor: pointer;
+                    border-radius: var(--radius-md);
+                    transition: background var(--transition-fast), color var(--transition-fast);
+                    white-space: nowrap;
+                }
+                .admin-tab:hover {
+                    background: var(--color-primary-lighter);
+                    color: var(--color-primary);
+                }
+                .admin-tab.active {
+                    background: var(--color-primary);
+                    color: #fff;
+                }
+                .admin-table-wrap {
+                    overflow-x: auto;
+                    border: 1px solid var(--color-border);
+                    border-top: none;
+                    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+                }
+                .admin-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 0.88rem;
+                }
+                .admin-table th {
+                    background: var(--color-bg-secondary);
+                    text-align: left;
+                    padding: 12px var(--space-md);
+                    font-weight: 600;
+                    color: var(--color-text-primary);
+                    border-bottom: 1px solid var(--color-border);
+                    white-space: nowrap;
+                }
+                .admin-table td {
+                    padding: 12px var(--space-md);
+                    border-bottom: 1px solid var(--color-border);
+                    color: var(--color-text-secondary);
+                    vertical-align: middle;
+                }
+                .admin-table tr:last-child td {
+                    border-bottom: none;
+                }
+                .admin-table tr:hover td {
+                    background: var(--color-bg-secondary);
+                }
+                .admin-table .badge {
+                    font-size: 0.75rem;
+                    padding: 3px 10px;
+                }
+                .admin-table .btn-sm {
+                    padding: 4px 10px;
+                    font-size: 0.75rem;
+                }
+                .admin-actions {
+                    display: flex;
+                    gap: 4px;
+                    flex-wrap: wrap;
+                }
+                .admin-tools {
+                    display: flex;
+                    justify-content: flex-end;
+                    margin-top: var(--space-lg);
+                }
+
+                @media (max-width: 768px) {
+                    .admin-table th:nth-child(4),
+                    .admin-table td:nth-child(4) {
+                        display: none;
+                    }
+                }
+            `;
+            document.head.appendChild(css);
+        })();
+
+        /* ===== MAIN APP ===== */
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            var navbar = document.getElementById('navbar');
+
+            /* Sticky navbar */
+            function handleNavScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavScroll, { passive: true });
+            handleNavScroll();
+
+            /* Hamburger drawer */
+            var hamburger = document.getElementById('hamburger');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+            var closeBtn = document.getElementById('closeDrawer');
+
+            function openDrawer() {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeDrawerFn() {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+            if (hamburger) hamburger.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawerFn);
+            if (overlay) overlay.addEventListener('click', closeDrawerFn);
+            document.querySelectorAll('.drawer-link').forEach(function(l) {
+                l.addEventListener('click', closeDrawerFn);
+            });
+
+            /* Intersection Observer fade-in */
+            if ('IntersectionObserver' in window) {
+                var fadeObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            fadeObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                document.querySelectorAll('.fade-in').forEach(function(el) {
+                    fadeObserver.observe(el);
+                });
+            } else {
+                document.querySelectorAll('.fade-in').forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            /* ===== DATA & HELPERS ===== */
+            var JENIS_SURAT = {
+                'skd': 'Surat Keterangan Domisili',
+                'skck': 'Surat Pengantar SKCK',
+                'sku': 'Surat Keterangan Usaha',
+                'sktm': 'Surat Keterangan Tidak Mampu',
+                'nikah': 'Surat Pengantar Nikah',
+                'kematian': 'Surat Keterangan Kematian'
+            };
+
+            function getJudulSurat(jenis) {
+                var titles = {
+                    'skd': 'SURAT KETERANGAN DOMISILI',
+                    'skck': 'SURAT PENGANTAR SKCK',
+                    'sku': 'SURAT KETERANGAN USAHA',
+                    'sktm': 'SURAT KETERANGAN TIDAK MAMPU',
+                    'nikah': 'SURAT PENGANTAR NIKAH',
+                    'kematian': 'SURAT KETERANGAN KEMATIAN'
+                };
+                return titles[jenis] || 'SURAT KETERANGAN';
+            }
+
+            function getIsiSurat(data) {
+                var isi = {
+                    'skd': 'adalah benar warga Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo dan berdomisili di alamat tersebut di atas. Surat keterangan ini diberikan untuk keperluan: ' + (data.keperluan || '') + '.',
+                    'skck': 'adalah benar warga Desa Plaosan dan tidak pernah terlibat dalam tindak pidana/kriminal selama berdomisili di desa ini. Surat pengantar ini dibuat untuk keperluan pembuatan SKCK di Polsek Krucil.',
+                    'sku': 'adalah benar menjalankan kegiatan usaha di wilayah Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo. Surat keterangan usaha ini diberikan untuk keperluan: ' + (data.keperluan || '') + '.',
+                    'sktm': 'adalah benar warga kurang mampu yang berdomisili di Desa Plaosan dan berhak mendapatkan keringanan/bantuan sesuai ketentuan yang berlaku. Surat ini diberikan untuk keperluan: ' + (data.keperluan || '') + '.',
+                    'nikah': 'adalah benar warga Desa Plaosan yang akan melangsungkan pernikahan dan sejauh pengetahuan kami tidak terikat pernikahan lain. Surat pengantar ini dibuat untuk keperluan administrasi pernikahan di KUA Kecamatan Krucil.',
+                    'kematian': 'menerangkan bahwa ' + (data.namaAlmarhum || data.namaPemohon) + ' adalah benar warga Desa Plaosan yang telah meninggal dunia pada ' + (data.tanggalMeninggal || '-') + '. Surat keterangan ini diberikan untuk keperluan: ' + (data.keperluan || '') + '.'
+                };
+                return isi[data.jenisSurat] || '';
+            }
+
+            function formatDate(d) {
+                if (!d) return '-';
+                var parts = d.split('-');
+                if (parts.length !== 3) return d;
+                var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+                return parts[2] + ' ' + months[parseInt(parts[1],10)-1] + ' ' + parts[0];
+            }
+
+            function getFromStorage() {
+                try {
+                    return JSON.parse(localStorage.getItem('plaosan_pengajuan')) || [];
+                } catch(e) { return []; }
+            }
+
+            function saveToStorage(data) {
+                localStorage.setItem('plaosan_pengajuan', JSON.stringify(data));
+            }
+
+            function todayStr() {
+                var d = new Date();
+                var y = d.getFullYear();
+                var m = String(d.getMonth()+1).padStart(2,'0');
+                var day = String(d.getDate()).padStart(2,'0');
+                return y + '-' + m + '-' + day;
+            }
+
+            /* ===== Fonnte WA Config ===== */
+            // CATATAN: Ganti FONNTE_TOKEN dengan token sebenarnya dari fonnte.com
+            // Daftar di https://fonnte.com untuk mendapatkan API token WhatsApp gateway
+            var FONNTE_TOKEN = 'FONNTE_TOKEN_ANDA';
+            var FONNTE_PHONE = '08123456789'; // Nomor tujuan untuk notifikasi (contoh)
+
+            function sendWaNotification(nomor, pesan) {
+                if (FONNTE_TOKEN === 'FONNTE_TOKEN_ANDA') return;
+                var url = 'https://api.fonnte.com/send';
+                var payload = {
+                    target: nomor,
+                    message: pesan,
+                    countryCode: '62'
+                };
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': FONNTE_TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                }).catch(function(err) { console.error('WA send error:', err); });
+            }
+
+            /* ===== TICKET LOOKUP ===== */
+            var tiketInput = document.getElementById('tiketInput');
+            var btnCek = document.getElementById('btnCek');
+            var trackError = document.getElementById('trackError');
+            var sectionHasil = document.getElementById('sectionHasil');
+            var currentData = null;
+
+            function lookupTicket(id) {
+                var data = getFromStorage();
+                for (var i = 0; i < data.length; i++) {
+                    if (data[i].id && data[i].id.toUpperCase() === id.toUpperCase()) {
+                        return data[i];
+                    }
+                }
+                return null;
+            }
+
+            function renderHasil(data) {
+                currentData = data;
+
+                /* Info card */
+                document.getElementById('infoId').textContent = data.id;
+                document.getElementById('infoJenis').textContent = JENIS_SURAT[data.jenisSurat] || data.jenisSurat;
+                document.getElementById('infoNama').textContent = data.namaPemohon;
+                document.getElementById('infoTanggal').textContent = formatDate(data.tanggalAjuan);
+
+                /* Status badge */
+                var badge = document.getElementById('statusBadge');
+                badge.className = 'badge badge-lg';
+                if (data.status === 'diproses') {
+                    badge.classList.add('badge-warning');
+                    badge.textContent = '\u23F3 Sedang Diproses';
+                } else if (data.status === 'selesai') {
+                    badge.classList.add('badge-success');
+                    badge.textContent = '\u2705 Surat Selesai \u2014 Siap Diunduh';
+                } else if (data.status === 'ditolak') {
+                    badge.classList.add('badge-danger');
+                    badge.textContent = '\u274C Pengajuan Ditolak';
+                }
+
+                /* Timeline */
+                var milestones = [
+                    { key: 'pengajuan', label: 'Pengajuan Diterima', date: data.tanggalAjuan },
+                    { key: 'verifikasi', label: 'Verifikasi Data', date: data.tanggalVerifikasi || null },
+                    { key: 'proses', label: 'Proses Pembuatan Surat', date: data.tanggalProses || null },
+                    { key: 'selesai', label: 'Surat Selesai', date: data.tanggalSelesai || null }
+                ];
+
+                var colors = ['gray','gray','gray','gray'];
+                if (data.status === 'diproses') {
+                    colors[0] = 'green';
+                    colors[1] = 'green';
+                } else if (data.status === 'selesai') {
+                    colors[0] = 'green';
+                    colors[1] = 'green';
+                    colors[2] = 'green';
+                    colors[3] = 'green';
+                } else if (data.status === 'ditolak') {
+                    colors[0] = 'green';
+                    colors[1] = 'red';
+                }
+
+                var container = document.getElementById('timelineContainer');
+                container.innerHTML = '';
+                for (var i = 0; i < milestones.length; i++) {
+                    var m = milestones[i];
+                    var lineColor = (i < milestones.length - 1) ? colors[i] : 'gray';
+                    var div = document.createElement('div');
+                    div.className = 'timeline-item';
+                    div.innerHTML =
+                        '<div class="timeline-dot-col">' +
+                            '<div class="timeline-dot ' + colors[i] + '"></div>' +
+                            '<div class="timeline-line ' + lineColor + '"></div>' +
+                        '</div>' +
+                        '<div class="timeline-content">' +
+                            '<div class="timeline-title">' + m.label + '</div>' +
+                            '<div class="timeline-date">' + (m.date ? formatDate(m.date) : '\u2014') + '</div>' +
+                        '</div>';
+                    container.appendChild(div);
+                }
+
+                /* Catatan admin */
+                var catatanCard = document.getElementById('catatanCard');
+                var catatanText = document.getElementById('catatanText');
+                if (data.catatanAdmin && data.catatanAdmin.trim() !== '') {
+                    catatanText.textContent = data.catatanAdmin;
+                    catatanCard.hidden = false;
+                } else {
+                    catatanCard.hidden = true;
+                }
+
+                /* Download & WA buttons */
+                var trackActions = document.getElementById('trackActions');
+                if (data.status === 'selesai') {
+                    trackActions.hidden = false;
+                } else {
+                    trackActions.hidden = true;
+                }
+
+                sectionHasil.hidden = false;
+                trackError.hidden = true;
+
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+
+                /* Re-observe fade-in elements in hasil section */
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.15 });
+                    sectionHasil.querySelectorAll('.fade-in:not(.visible)').forEach(function(el) {
+                        obs.observe(el);
+                    });
+                } else {
+                    sectionHasil.querySelectorAll('.fade-in:not(.visible)').forEach(function(el) {
+                        el.classList.add('visible');
+                    });
+                }
+            }
+
+            function doCek() {
+                var val = tiketInput.value.trim();
+                if (!val) {
+                    trackError.hidden = false;
+                    trackError.innerHTML = '<i data-lucide="alert-circle" size="16"></i> Masukkan nomor tiket terlebih dahulu.';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    return;
+                }
+                var found = lookupTicket(val);
+                if (!found) {
+                    trackError.hidden = false;
+                    trackError.innerHTML = '<i data-lucide="alert-circle" size="16"></i> Tiket tidak ditemukan. Periksa kembali nomor tiket Anda.';
+                    sectionHasil.hidden = true;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    return;
+                }
+                renderHasil(found);
+                sectionHasil.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            btnCek.addEventListener('click', doCek);
+            tiketInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') doCek();
+            });
+
+            /* Auto-fill from URL ?tiket= */
+            var urlParams = new URLSearchParams(window.location.search);
+            var tiketParam = urlParams.get('tiket');
+            if (tiketParam) {
+                tiketInput.value = tiketParam;
+                doCek();
+            }
+
+            /* ===== PDF GENERATION ===== */
+            document.getElementById('btnDownloadPdf').addEventListener('click', function() {
+                if (!currentData) return;
+                generatePDF(currentData);
+            });
+
+            function generatePDF(data) {
+                var { jsPDF } = window.jspdf;
+                var doc = new jsPDF('p', 'mm', 'a4');
+                var pageW = doc.internal.pageSize.getWidth();
+                var y = 25;
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(14);
+                doc.text('PEMERINTAH KABUPATEN PROBOLINGGO', pageW/2, y, { align: 'center' }); y += 7;
+                doc.setFontSize(12);
+                doc.text('KECAMATAN KRUCIL', pageW/2, y, { align: 'center' }); y += 7;
+                doc.text('DESA PLAOSAN', pageW/2, y, { align: 'center' }); y += 7;
+                doc.setFontSize(9);
+                doc.setFont('helvetica', 'normal');
+                doc.text('Jl. Raya Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur', pageW/2, y, { align: 'center' });
+
+                y += 12;
+                doc.setDrawColor(0, 0, 0);
+                doc.line(20, y, pageW - 20, y);
+
+                y += 10;
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(13);
+                var judulSurat = getJudulSurat(data.jenisSurat);
+                doc.text(judulSurat, pageW/2, y, { align: 'center' }); y += 8;
+                var nomorSurat = 'Nomor: 470/' + (Math.floor(Math.random()*9000+1000)) + '/435.519.11/' + new Date().getFullYear();
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.text(nomorSurat, pageW/2, y, { align: 'center' });
+
+                y += 12;
+                doc.line(20, y, pageW - 20, y);
+                y += 10;
+
+                doc.setFontSize(11);
+                doc.text('Yang bertanda tangan di bawah ini, Kepala Desa Plaosan, Kecamatan Krucil,', 20, y); y += 6;
+                doc.text('Kabupaten Probolinggo, menerangkan bahwa:', 20, y); y += 10;
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                var lines = [
+                    'Nama          : ' + (data.namaPemohon || ''),
+                    'NIK           : ' + (data.nik || ''),
+                    'Tempat/Tgl Lahir : ' + (data.tempatLahir || '-') + ', ' + (data.tanggalLahir || '-'),
+                    'Jenis Kelamin : ' + (data.jenisKelamin || '-'),
+                    'Alamat        : ' + (data.alamat || '-') + ', Dusun ' + (data.dusun || '-'),
+                    '              Desa Plaosan, Kec. Krucil, Kab. Probolinggo'
+                ];
+                lines.forEach(function(line) {
+                    doc.text(line, 25, y); y += 7;
+                });
+
+                y += 5;
+                var isiParagraf = getIsiSurat(data);
+                var splitText = doc.splitTextToSize(isiParagraf, pageW - 40);
+                doc.text(splitText, 25, y);
+                y += splitText.length * 5 + 10;
+
+                var penutup = 'Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.';
+                doc.text(penutup, 20, y); y += 15;
+
+                doc.text('Plaosan, ' + formatDate(data.tanggalSelesai || data.tanggalAjuan), pageW - 60, y); y += 7;
+                doc.text('Kepala Desa Plaosan,', pageW - 60, y); y += 25;
+                doc.setFont('helvetica', 'bold');
+                doc.text('TOSAN', pageW - 50, y);
+
+                y += 20;
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setDrawColor(200);
+                doc.line(20, y, pageW - 20, y);
+                y += 4;
+                doc.text('Dokumen ini dibuat secara digital melalui sistem layanan online Desa Plaosan.', 20, y); y += 4;
+                doc.text('Nomor Tiket: ' + (data.id || ''), 20, y);
+
+                doc.save('Surat-' + (data.jenisSurat || '') + '-' + (data.namaPemohon || '') + '-' + (data.id || '') + '.pdf');
+            }
+
+            /* ===== WA NOTIFICATION ===== */
+            document.getElementById('btnWaNotif').addEventListener('click', function() {
+                if (!currentData) return;
+                var nomor = currentData.nomorWa || currentData.noHp || '';
+                if (!nomor) {
+                    alert('Nomor WhatsApp pemohon tidak tersedia.');
+                    return;
+                }
+                var pesan = 'Halo ' + (currentData.namaPemohon || '') + ',\n\n';
+                pesan += 'Surat ' + (JENIS_SURAT[currentData.jenisSurat] || currentData.jenisSurat) + ' Anda telah SELESAI.\n\n';
+                pesan += 'Nomor Tiket: ' + currentData.id + '\n';
+                pesan += 'Anda dapat mengunduh surat digital melalui tautan berikut:\n';
+                pesan += window.location.origin + '/tracking.html?tiket=' + encodeURIComponent(currentData.id) + '\n\n';
+                pesan += 'Terima kasih.\n- Pemerintah Desa Plaosan';
+                sendWaNotification(nomor, pesan);
+                alert('Notifikasi WhatsApp berhasil dikirim!');
+            });
+
+            /* ===== ADMIN PANEL ===== */
+            var isAdmin = urlParams.get('admin') === 'plaosan2025';
+            var sectionAdmin = document.getElementById('sectionAdmin');
+
+            // CATATAN: Panel admin ini menggunakan localStorage (data lokal).
+            // Untuk produksi, ganti dengan database server (MySQL/Supabase/Firebase).
+            // Password admin di URL saat ini hanya untuk demo — tidak aman untuk produksi.
+
+            if (isAdmin) {
+                sectionAdmin.hidden = false;
+                renderAdminTable('semua');
+            }
+
+            function renderAdminTable(filter) {
+                var data = getFromStorage();
+                if (filter && filter !== 'semua') {
+                    data = data.filter(function(item) { return item.status === filter; });
+                }
+                var tbody = document.getElementById('adminTbody');
+                tbody.innerHTML = '';
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--color-text-muted);">Belum ada data pengajuan.</td></tr>';
+                    return;
+                }
+                data.forEach(function(item) {
+                    var statusBadge = '';
+                    if (item.status === 'diproses') statusBadge = '<span class="badge badge-warning">Diproses</span>';
+                    else if (item.status === 'selesai') statusBadge = '<span class="badge badge-success">Selesai</span>';
+                    else if (item.status === 'ditolak') statusBadge = '<span class="badge badge-danger">Ditolak</span>';
+                    else statusBadge = '<span class="badge">' + item.status + '</span>';
+
+                    var actions = '<div class="admin-actions">';
+                    if (item.status !== 'selesai') {
+                        actions += '<button class="btn btn-sm btn-success admin-selesai" data-id="' + item.id + '">\u2705 Selesai</button> ';
+                    }
+                    if (item.status !== 'ditolak') {
+                        actions += '<button class="btn btn-sm btn-outline admin-tolak" data-id="' + item.id + '" style="border-color:var(--color-danger);color:var(--color-danger);">\u274C Tolak</button> ';
+                    }
+                    actions += '<button class="btn btn-sm btn-outline admin-hapus" data-id="' + item.id + '" style="border-color:var(--color-text-muted);color:var(--color-text-muted);">\uD83D\uDDD1 Hapus</button>';
+                    actions += '</div>';
+
+                    var tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td style="font-family:monospace;font-size:0.82rem;">' + (item.id || '') + '</td>' +
+                        '<td>' + (item.namaPemohon || '') + '</td>' +
+                        '<td>' + (JENIS_SURAT[item.jenisSurat] || item.jenisSurat || '') + '</td>' +
+                        '<td>' + formatDate(item.tanggalAjuan) + '</td>' +
+                        '<td>' + statusBadge + '</td>' +
+                        '<td>' + actions + '</td>';
+                    tbody.appendChild(tr);
+                });
+
+                /* Attach admin action events */
+                tbody.querySelectorAll('.admin-selesai').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = this.getAttribute('data-id');
+                        var data = getFromStorage();
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].id === id) {
+                                data[i].status = 'selesai';
+                                data[i].tanggalSelesai = todayStr();
+                                break;
+                            }
+                        }
+                        saveToStorage(data);
+                        renderAdminTable(document.querySelector('.admin-tab.active').getAttribute('data-filter'));
+                        // Send WA notification
+                        var item = lookupTicket(id);
+                        if (item && item.nomorWa) {
+                            var pesan = 'Halo ' + (item.namaPemohon || '') + ',\n\n';
+                            pesan += 'Surat ' + (JENIS_SURAT[item.jenisSurat] || item.jenisSurat) + ' Anda telah SELESAI.\n\n';
+                            pesan += 'Nomor Tiket: ' + item.id + '\n';
+                            pesan += 'Anda dapat mengunduh surat digital melalui tautan berikut:\n';
+                            pesan += window.location.origin + '/tracking.html?tiket=' + encodeURIComponent(item.id) + '\n\n';
+                            pesan += 'Terima kasih.\n- Pemerintah Desa Plaosan';
+                            sendWaNotification(item.nomorWa, pesan);
+                        }
+                    });
+                });
+
+                tbody.querySelectorAll('.admin-tolak').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = this.getAttribute('data-id');
+                        var alasan = prompt('Alasan penolakan:');
+                        if (alasan === null) return;
+                        var data = getFromStorage();
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].id === id) {
+                                data[i].status = 'ditolak';
+                                data[i].catatanAdmin = alasan;
+                                break;
+                            }
+                        }
+                        saveToStorage(data);
+                        renderAdminTable(document.querySelector('.admin-tab.active').getAttribute('data-filter'));
+                        var item = lookupTicket(id);
+                        if (item && item.nomorWa) {
+                            var pesan = 'Halo ' + (item.namaPemohon || '') + ',\n\n';
+                            pesan += 'Maaf, pengajuan surat ' + (JENIS_SURAT[item.jenisSurat] || item.jenisSurat) + ' Anda DITOLAK.\n\n';
+                            pesan += 'Nomor Tiket: ' + item.id + '\n';
+                            if (alasan) pesan += 'Alasan: ' + alasan + '\n\n';
+                            pesan += 'Silakan hubungi Kantor Desa Plaosan untuk informasi lebih lanjut.\n';
+                            pesan += 'Terima kasih.\n- Pemerintah Desa Plaosan';
+                            sendWaNotification(item.nomorWa, pesan);
+                        }
+                    });
+                });
+
+                tbody.querySelectorAll('.admin-hapus').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = this.getAttribute('data-id');
+                        if (!confirm('Hapus pengajuan ' + id + '?')) return;
+                        var data = getFromStorage();
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].id === id) {
+                                data.splice(i, 1);
+                                break;
+                            }
+                        }
+                        saveToStorage(data);
+                        renderAdminTable(document.querySelector('.admin-tab.active').getAttribute('data-filter'));
+                    });
+                });
+            }
+
+            /* Admin tabs */
+            document.querySelectorAll('.admin-tab').forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.remove('active'); });
+                    this.classList.add('active');
+                    renderAdminTable(this.getAttribute('data-filter'));
+                });
+            });
+
+            /* Hapus semua */
+            document.getElementById('btnHapusSemua').addEventListener('click', function() {
+                if (!confirm('Yakin ingin menghapus SEMUA data pengajuan?')) return;
+                if (!confirm('KONFIRMASI AKHIR: Tindakan ini tidak dapat dibatalkan! Hapus semua?')) return;
+                saveToStorage([]);
+                renderAdminTable(document.querySelector('.admin-tab.active').getAttribute('data-filter'));
+            });
+
+            /* Re-init lucide for injected elements on admin tab changes */
+            var origRender = renderAdminTable;
+            renderAdminTable = function(filter) {
+                origRender(filter);
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            };
+
+        });
+    </script>
+</body>
+</html>

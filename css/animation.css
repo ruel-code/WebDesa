@@ -1,34 +1,126 @@
-/* Keyframes for animations */
+/* ===== ANIMATIONS ===== */
 
+/* Fade In Up */
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-/* Base class for reveal on scroll */
-.reveal {
+  from {
     opacity: 0;
-    transition: all 0.8s ease-out;
-}
-
-/* Active class added by IntersectionObserver */
-.reveal.active {
+    transform: translateY(30px);
+  }
+  to {
     opacity: 1;
-    animation: fadeInUp 0.8s ease-out forwards;
+    transform: translateY(0);
+  }
 }
 
-/* Staggered delay for child elements */
-.reveal-delay-1 { animation-delay: 0.2s; }
-.reveal-delay-2 { animation-delay: 0.4s; }
-.reveal-delay-3 { animation-delay: 0.6s; }
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== REVEAL ON SCROLL ===== */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered delays for grid children */
+.fitur-grid .fade-in:nth-child(1),
+.perangkat-grid-3 .fade-in:nth-child(1),
+.perangkat-grid-4 .fade-in:nth-child(1),
+.berita-grid .fade-in:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.fitur-grid .fade-in:nth-child(2),
+.perangkat-grid-3 .fade-in:nth-child(2),
+.perangkat-grid-4 .fade-in:nth-child(2),
+.berita-grid .fade-in:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.fitur-grid .fade-in:nth-child(3),
+.perangkat-grid-3 .fade-in:nth-child(3),
+.perangkat-grid-4 .fade-in:nth-child(3),
+.berita-grid .fade-in:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.fitur-grid .fade-in:nth-child(4),
+.perangkat-grid-4 .fade-in:nth-child(4),
+.berita-grid .fade-in:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.fitur-grid .fade-in:nth-child(5),
+.perangkat-grid-4 .fade-in:nth-child(5),
+.berita-grid .fade-in:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+.fitur-grid .fade-in:nth-child(6),
+.perangkat-grid-4 .fade-in:nth-child(6),
+.berita-grid .fade-in:nth-child(6) {
+  transition-delay: 0.5s;
+}
+
+/* Layanan items stagger */
+.layanan-item:nth-child(1) { transition-delay: 0s; }
+.layanan-item:nth-child(2) { transition-delay: 0.08s; }
+.layanan-item:nth-child(3) { transition-delay: 0.16s; }
+.layanan-item:nth-child(4) { transition-delay: 0.24s; }
+.layanan-item:nth-child(5) { transition-delay: 0.32s; }
+.layanan-item:nth-child(6) { transition-delay: 0.4s; }
+
+/* Stats stagger */
+.stat-card:nth-child(1) { transition-delay: 0s; }
+.stat-card:nth-child(2) { transition-delay: 0.1s; }
+.stat-card:nth-child(3) { transition-delay: 0.2s; }
+.stat-card:nth-child(4) { transition-delay: 0.3s; }
+
+/* ===== DRAWER SLIDE ===== */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ===== COUNTER ===== */
+.stat-number.counting {
+  transition: none;
+}
+
+/* ===== prefers-reduced-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transition: none;
+    animation: none;
+  }
+
+  .fade-in.visible {
+    animation: none;
+    opacity: 1;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+}

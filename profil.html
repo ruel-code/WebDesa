@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Desa — Desa Plaosan, Kec. Krucil, Kab. Probolinggo</title>
+    <meta name="description" content="Profil Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo. Informasi sejarah, visi misi, struktur perangkat desa, dan wilayah dusun.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+
+    <style>
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: var(--color-bg-secondary);
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+        .breadcrumb .container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .breadcrumb a {
+            color: var(--color-primary);
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: var(--color-text-muted);
+        }
+
+        /* ===== PAGE HERO MINI ===== */
+        .page-hero {
+            background: var(--color-primary-lighter);
+            padding: 48px 0;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 1.75rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-sm);
+        }
+        .page-hero p {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            margin-bottom: var(--space-lg);
+        }
+        .page-hero .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #fff;
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        /* ===== TAB NAVIGASI ===== */
+        .page-tabs {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .page-tabs .container {
+            display: flex;
+            gap: 0;
+        }
+        .page-tab {
+            padding: 14px var(--space-lg);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: color var(--transition-fast), border-color var(--transition-fast);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .page-tab:hover {
+            color: var(--color-text-primary);
+        }
+        .page-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        /* ===== PROFIL 2-COLUMN LAYOUT ===== */
+        .profil-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+        .profil-content {
+            flex: 0 0 100%;
+        }
+        .profil-content h2 {
+            font-size: 1.5rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-md);
+        }
+        .profil-content p {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+        }
+        .profil-sidebar {
+            flex: 0 0 100%;
+        }
+
+        /* ===== INFO CARD ===== */
+        .info-card {
+            background: var(--color-primary-lighter);
+            border-left: 4px solid #2E7D32;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-md);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+        .info-value {
+            color: var(--color-text-primary);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* ===== VISI CARD ===== */
+        .visi-card {
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+        .visi-card i {
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+        .visi-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* ===== MISI GRID ===== */
+        .misi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+        .misi-item {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+        .misi-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            background: var(--color-primary-lighter);
+            flex-shrink: 0;
+        }
+        .misi-text h4 {
+            font-size: 1rem;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+        }
+        .misi-text p {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== DUSUN GRID ===== */
+        .dusun-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+        }
+        .dusun-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        .dusun-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        .dusun-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-primary-lighter);
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .dusun-info h5 {
+            font-size: 0.95rem;
+            color: var(--color-text-primary);
+        }
+        .dusun-info span {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== SEJARAH SECTION UTILITY ===== */
+        .btn-outline-sm {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .profil-grid {
+                flex-direction: row;
+            }
+            .profil-content {
+                flex: 0 0 58%;
+            }
+            .profil-sidebar {
+                flex: 0 0 38%;
+            }
+            .misi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .dusun-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .dusun-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ===== STAGGER DELAYS FOR DUSUN CARDS ===== */
+        .dusun-grid .fade-in:nth-child(1) { transition-delay: 0s; }
+        .dusun-grid .fade-in:nth-child(2) { transition-delay: 0.05s; }
+        .dusun-grid .fade-in:nth-child(3) { transition-delay: 0.1s; }
+        .dusun-grid .fade-in:nth-child(4) { transition-delay: 0.15s; }
+        .dusun-grid .fade-in:nth-child(5) { transition-delay: 0.2s; }
+        .dusun-grid .fade-in:nth-child(6) { transition-delay: 0.25s; }
+        .dusun-grid .fade-in:nth-child(7) { transition-delay: 0.3s; }
+        .dusun-grid .fade-in:nth-child(8) { transition-delay: 0.35s; }
+        .dusun-grid .fade-in:nth-child(9) { transition-delay: 0.4s; }
+        .dusun-grid .fade-in:nth-child(10) { transition-delay: 0.45s; }
+        .dusun-grid .fade-in:nth-child(11) { transition-delay: 0.5s; }
+
+        /* Misi stagger */
+        .misi-grid .fade-in:nth-child(1) { transition-delay: 0s; }
+        .misi-grid .fade-in:nth-child(2) { transition-delay: 0.08s; }
+        .misi-grid .fade-in:nth-child(3) { transition-delay: 0.16s; }
+        .misi-grid .fade-in:nth-child(4) { transition-delay: 0.24s; }
+        .misi-grid .fade-in:nth-child(5) { transition-delay: 0.32s; }
+        .misi-grid .fade-in:nth-child(6) { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav id="navbar" class="navbar" role="navigation" aria-label="Navigasi utama">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                    <i data-lucide="mountain"></i>
+                    <i data-lucide="tree-pine" class="logo-tree"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Desa Plaosan</span>
+                    <span class="logo-sub">Kec. Krucil, Kab. Probolinggo</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="profil.html" class="nav-link active">Profil</a></li>
+                <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+                <li><a href="anggaran.html" class="nav-link">Anggaran</a></li>
+                <li><a href="berita.html" class="nav-link">Berita</a></li>
+                <li><a href="index.html#pengaduan" class="nav-link">Pengaduan</a></li>
+                <li><a href="layanan.html" class="btn btn-primary btn-sm nav-cta">Masuk Layanan</a></li>
+            </ul>
+
+            <button id="hamburger" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button id="closeDrawer" class="drawer-close" aria-label="Tutup menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="index.html" class="drawer-link">Beranda</a></li>
+            <li><a href="profil.html" class="drawer-link active">Profil</a></li>
+            <li><a href="layanan.html" class="drawer-link">Layanan</a></li>
+            <li><a href="anggaran.html" class="drawer-link">Anggaran</a></li>
+            <li><a href="berita.html" class="drawer-link">Berita</a></li>
+            <li><a href="index.html#pengaduan" class="drawer-link">Pengaduan</a></li>
+            <li><a href="layanan.html" class="btn btn-primary w-full text-center">Masuk Layanan</a></li>
+        </ul>
+    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <span>Profil Desa</span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO MINI ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Profil Desa Plaosan</h1>
+            <p>Kecamatan Krucil, Kabupaten Probolinggo, Jawa Timur</p>
+            <div class="hero-badges">
+                <span class="hero-badge"><i data-lucide="book-open" size="14"></i> Sumber: Profil Desa 2022</span>
+                <span class="hero-badge"><i data-lucide="users" size="14"></i> 19 Perangkat Desa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TAB NAVIGASI ===== -->
+    <nav id="pageTabs" class="page-tabs" role="tablist" aria-label="Navigasi halaman profil">
+        <div class="container">
+            <a href="#sejarah" class="page-tab active" role="tab" aria-selected="true">Sejarah</a>
+            <a href="#visi-misi" class="page-tab" role="tab" aria-selected="false">Visi &amp; Misi</a>
+            <a href="#struktur-perangkat" class="page-tab" role="tab" aria-selected="false">Struktur Perangkat</a>
+            <a href="#wilayah" class="page-tab" role="tab" aria-selected="false">Wilayah &amp; Dusun</a>
+        </div>
+    </nav>
+
+    <!-- ===== SEJARAH DESA ===== -->
+    <section id="sejarah" class="section">
+        <div class="container">
+            <div class="profil-grid">
+                <div class="profil-content fade-in">
+                    <h2>Sejarah Desa Plaosan</h2>
+                    <p>Desa Plaosan terletak di Kecamatan Krucil, Kabupaten Probolinggo, Provinsi Jawa Timur. Nama "Plaosan" berasal dari bahasa Jawa kuno <em>palaosan</em> yang berarti "tempat peristirahatan". Konon, pada masa Kerajaan Majapahit akhir, para prajurit dan pedagang sering singgah di wilayah ini untuk beristirahat sebelum melanjutkan perjalanan ke arah selatan menuju kawasan pegunungan. Lokasinya yang berada di lereng Pegunungan Argopuro membuat desa ini memiliki udara sejuk dan tanah yang subur.</p>
+                    <p>Seiring berjalannya waktu, kawasan peristirahatan tersebut berkembang menjadi pemukiman tetap. Masyarakat yang datang dari berbagai daerah sekitar mulai membuka lahan pertanian dan perkebunan di tanah-tanah subur yang diairi oleh sungai-sungai kecil yang mengalir dari pegunungan. Pada masa kolonial Belanda, Desa Plaosan tercatat sebagai salah satu wilayah administratif dalam Kecamatan Krucil yang merupakan bagian dari Afdeling Probolinggo. Penduduknya sebagian besar bekerja sebagai petani, dengan komoditas utama padi, jagung, dan palawija.</p>
+                    <p>Setelah kemerdekaan Indonesia, Desa Plaosan terus mengalami perkembangan. Pemerintah desa mulai membangun infrastruktur dasar seperti jalan desa, irigasi pertanian, dan fasilitas pendidikan. Semangat gotong royong yang kuat menjadi fondasi pembangunan desa. Hingga saat ini, seni dan budaya lokal seperti tradisi selamatan desa, kesenian jaranan, dan kearifan lokal lainnya masih lestari dan menjadi identitas masyarakat Desa Plaosan. Wilayah desa yang terdiri dari 11 dusun memiliki karakteristik dan potensi masing-masing, dari dataran rendah hingga perbukitan.</p>
+                    <p>Pada era otonomi daerah dan digitalisasi saat ini, Desa Plaosan terus berbenah. Pemerintah desa berkomitmen untuk meningkatkan pelayanan publik, transparansi anggaran, dan pembangunan yang partisipatif. Dengan dukungan penuh masyarakat dan semangat kebersamaan, Desa Plaosan bertransformasi menuju desa yang maju, mandiri, dan sejahtera — tanpa meninggalkan nilai-nilai luhur budaya leluhur yang telah diwariskan turun-temurun.</p>
+                    <button class="btn btn-outline btn-outline-sm" onclick="return false;"><i data-lucide="edit-3" size="16"></i> Edit Konten</button>
+                </div>
+                <div class="profil-sidebar fade-in">
+                    <div class="info-card">
+                        <h3>Informasi Desa</h3>
+                        <div class="info-row">
+                            <span class="info-label">Nama Desa</span>
+                            <span class="info-value">Plaosan</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Kecamatan</span>
+                            <span class="info-value">Krucil</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Kabupaten</span>
+                            <span class="info-value">Probolinggo</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Provinsi</span>
+                            <span class="info-value">Jawa Timur</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Kode Pos</span>
+                            <span class="info-value">67288</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Luas Wilayah</span>
+                            <span class="info-value">— Ha</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Jumlah Dusun</span>
+                            <span class="info-value">11 Dusun</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sumber Data</span>
+                            <span class="info-value">Profil Desa 2022</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VISI & MISI ===== -->
+    <section id="visi-misi" class="section" style="background: var(--color-bg-primary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Visi &amp; Misi Desa Plaosan</h2>
+                <p>Arah pembangunan dan cita-cita bersama masyarakat Desa Plaosan</p>
+            </div>
+
+            <div class="visi-card fade-in">
+                <i data-lucide="eye" size="32"></i>
+                <p>"Terwujudnya Desa Plaosan yang Maju, Mandiri, Sejahtera, dan Berkeadilan Berlandaskan Nilai-Nilai Kebersamaan"</p>
+            </div>
+
+            <div class="misi-grid">
+                <div class="misi-item fade-in">
+                    <div class="misi-number">1</div>
+                    <div class="misi-text">
+                        <h4>Pelayanan Publik</h4>
+                        <p>Meningkatkan kualitas pelayanan publik yang transparan dan akuntabel</p>
+                    </div>
+                </div>
+                <div class="misi-item fade-in">
+                    <div class="misi-number">2</div>
+                    <div class="misi-text">
+                        <h4>Sumber Daya Alam</h4>
+                        <p>Mengembangkan potensi sumber daya alam dan pertanian secara berkelanjutan</p>
+                    </div>
+                </div>
+                <div class="misi-item fade-in">
+                    <div class="misi-number">3</div>
+                    <div class="misi-text">
+                        <h4>SDM Berkualitas</h4>
+                        <p>Meningkatkan kualitas sumber daya manusia melalui pendidikan dan kesehatan</p>
+                    </div>
+                </div>
+                <div class="misi-item fade-in">
+                    <div class="misi-number">4</div>
+                    <div class="misi-text">
+                        <h4>Infrastruktur Desa</h4>
+                        <p>Membangun infrastruktur desa yang merata dan berkualitas</p>
+                    </div>
+                </div>
+                <div class="misi-item fade-in">
+                    <div class="misi-number">5</div>
+                    <div class="misi-text">
+                        <h4>Ekonomi Kreatif</h4>
+                        <p>Memberdayakan masyarakat melalui program ekonomi kreatif dan UMKM lokal</p>
+                    </div>
+                </div>
+                <div class="misi-item fade-in">
+                    <div class="misi-number">6</div>
+                    <div class="misi-text">
+                        <h4>Keagamaan &amp; Sosial</h4>
+                        <p>Memperkuat nilai keagamaan, sosial, dan budaya lokal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STRUKTUR PERANGKAT DESA ===== -->
+    <section id="struktur-perangkat" class="section perangkat-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Struktur Pemerintahan Desa Plaosan</h2>
+                <p>Sumber: Profil Desa Tahun 2022</p>
+            </div>
+
+            <!-- Kepala Desa -->
+            <div class="perangkat-row center fade-in">
+                <div class="perangkat-card card-hover" style="border: 2px solid var(--color-primary); max-width: 280px; width: 100%; padding: var(--space-xl) var(--space-lg);">
+                    <div class="avatar" style="width: 64px; height: 64px; font-size: 1.3rem; background: var(--color-primary-dark);">T</div>
+                    <h3>Tosan</h3>
+                    <span class="jabatan">Kepala Desa</span>
+                    <span class="badge" style="background: var(--color-primary-lighter); color: var(--color-primary); margin-top: var(--space-sm);">Kepala Desa</span>
+                </div>
+            </div>
+
+            <!-- Sekretaris Desa -->
+            <div class="perangkat-row center fade-in">
+                <div class="perangkat-card card-hover" style="max-width: 260px; width: 100%;">
+                    <div class="avatar" style="background: var(--color-primary);">ES</div>
+                    <h4>Edy Santoso</h4>
+                    <span class="jabatan">Sekretaris Desa</span>
+                </div>
+            </div>
+
+            <!-- Kasi -->
+            <div class="perangkat-grid-3 fade-in">
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #185FA5;">MI</div>
+                    <h4>Maulana Ishaq</h4>
+                    <span class="jabatan">Kasi Pemerintahan</span>
+                </div>
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #00897B;">IS</div>
+                    <h4>Ilham Shabani</h4>
+                    <span class="jabatan">Kasi Kesejahteraan</span>
+                </div>
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #5C6BC0;">MS</div>
+                    <h4>Moh Syamsudi</h4>
+                    <span class="jabatan">Kasi Pembangunan</span>
+                </div>
+            </div>
+
+            <!-- Kaur -->
+            <div class="perangkat-grid-3 fade-in">
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #854F0B;">SP</div>
+                    <h4>Suparman</h4>
+                    <span class="jabatan">Kaur Keuangan</span>
+                </div>
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #6D4C41;">MN</div>
+                    <h4>Muhammad Niwan</h4>
+                    <span class="jabatan">Kaur Umum &amp; TU</span>
+                </div>
+                <div class="perangkat-card card-hover">
+                    <div class="avatar" style="background: #4E342E;">MS</div>
+                    <h4>Muhammad Salehudin</h4>
+                    <span class="jabatan">Kaur Perencanaan</span>
+                </div>
+            </div>
+
+            <!-- Kepala Dusun -->
+            <div class="perangkat-subsection fade-in">
+                <h3 class="subsection-title">Kepala Dusun</h3>
+                <div class="perangkat-grid-4">
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #558B2F;">HP</div>
+                        <h5>Hapiyanto</h5>
+                        <span class="jabatan">Dusun Krajan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #689F38;">SL</div>
+                        <h5>Saleh</h5>
+                        <span class="jabatan">Dusun Tenggir</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #7CB342;">HD</div>
+                        <h5>Huda</h5>
+                        <span class="jabatan">Dusun Mandeti</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #8BC34A;">BD</div>
+                        <h5>Budin</h5>
+                        <span class="jabatan">Dusun Brigaan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #558B2F;">MK</div>
+                        <h5>Maskur</h5>
+                        <span class="jabatan">Dusun Sosoan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #689F38;">HR</div>
+                        <h5>Hadi Romli</h5>
+                        <span class="jabatan">Dusun Panembahan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #7CB342;">MK</div>
+                        <h5>Maksum</h5>
+                        <span class="jabatan">Dusun Lapangan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #8BC34A;">NS</div>
+                        <h5>Nur Salam</h5>
+                        <span class="jabatan">Dusun Plaosan 2</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #558B2F;">MH</div>
+                        <h5>Muhammad Hasim</h5>
+                        <span class="jabatan">Dusun Sumber Alim</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #689F38;">FS</div>
+                        <h5>Faridatus Syuhada</h5>
+                        <span class="jabatan">Dusun Sawah Kembang</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                    <div class="perangkat-card card-hover card-kadus">
+                        <div class="avatar avatar-sm" style="background: #7CB342;">JG</div>
+                        <h5>Jhery Ainul Ghaffar</h5>
+                        <span class="jabatan">Dusun Bengketan</span>
+                        <span class="badge badge-kadus">Kadus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WILAYAH & DUSUN ===== -->
+    <section id="wilayah" class="section" style="background: var(--color-bg-primary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Wilayah Desa Plaosan</h2>
+                <p>11 dusun yang tersebar di wilayah Desa Plaosan, Kecamatan Krucil</p>
+            </div>
+
+            <div class="dusun-grid">
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">1</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Krajan</h5>
+                        <span>Kadus: Hapiyanto</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">2</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Tenggir</h5>
+                        <span>Kadus: Saleh</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">3</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Mandeti</h5>
+                        <span>Kadus: Huda</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">4</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Brigaan</h5>
+                        <span>Kadus: Budin</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">5</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Sosoan</h5>
+                        <span>Kadus: Maskur</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">6</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Panembahan</h5>
+                        <span>Kadus: Hadi Romli</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">7</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Lapangan</h5>
+                        <span>Kadus: Maksum</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">8</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Plaosan 2</h5>
+                        <span>Kadus: Nur Salam</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">9</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Sumber Alim</h5>
+                        <span>Kadus: Muhammad Hasim</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">10</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Sawah Kembang</h5>
+                        <span>Kadus: Faridatus Syuhada</span>
+                    </div>
+                </div>
+                <div class="dusun-card fade-in">
+                    <div class="dusun-number">11</div>
+                    <div class="dusun-info">
+                        <h5>Dusun Bengketan</h5>
+                        <span>Kadus: Jhery Ainul Ghaffar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in">
+                    <div class="footer-brand">
+                        <div class="logo-icon" style="width: 40px; height: 40px;">
+                            <i data-lucide="mountain" size="20"></i>
+                            <i data-lucide="tree-pine" size="20" style="position: absolute; bottom: -2px; right: -4px;"></i>
+                        </div>
+                        <div>
+                            <span class="footer-brand-title">Desa Plaosan</span>
+                            <span class="footer-brand-sub">Kec. Krucil, Kab. Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="footer-sosmed">
+                        <a href="#" class="sosmed-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Profil Desa</h4>
+                    <ul class="footer-links">
+                        <li><a href="profil.html#sejarah">Sejarah</a></li>
+                        <li><a href="profil.html#visi-misi">Visi &amp; Misi</a></li>
+                        <li><a href="profil.html#struktur-perangkat">Perangkat Desa</a></li>
+                        <li><a href="#">Peta Desa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Surat Domisili</a></li>
+                        <li><a href="#">SKTM</a></li>
+                        <li><a href="#">Surat Pengantar</a></li>
+                        <li><a href="#">Surat Kelahiran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="#">Pengumuman</a></li>
+                        <li><a href="anggaran.html">Anggaran</a></li>
+                        <li><a href="#">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i data-lucide="map-pin" size="16"></i> Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</li>
+                        <li><i data-lucide="clock" size="16"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                        <li><i data-lucide="phone" size="16"></i> (0335) 456-7890</li>
+                        <li><i data-lucide="mail" size="16"></i> info@plaosan-probolinggo.desa.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pemerintah Desa Plaosan, Kec. Krucil, Kab. Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerOverlay = document.getElementById('drawerOverlay');
+            const closeDrawer = document.getElementById('closeDrawer');
+            const tabBar = document.getElementById('pageTabs');
+            const sections = document.querySelectorAll('section[id]');
+            const tabs = document.querySelectorAll('.page-tab');
+            const allAnchors = document.querySelectorAll('a[href^="#"]');
+
+            // === STICKY NAVBAR ===
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                updateTabTop();
+                updateActiveTab();
+            }
+
+            // === TAB BAR TOP OFFSET ===
+            function updateTabTop() {
+                if (tabBar) {
+                    var navbarHeight = navbar.offsetHeight;
+                    tabBar.style.top = navbarHeight + 'px';
+                }
+            }
+
+            // === TAB SCROLL SPY ===
+            function updateActiveTab() {
+                if (!tabs.length || !sections.length) return;
+                var scrollPos = window.scrollY + navbar.offsetHeight + (tabBar ? tabBar.offsetHeight : 0) + 50;
+                var current = '';
+                sections.forEach(function(section) {
+                    var top = section.offsetTop;
+                    var bottom = top + section.offsetHeight;
+                    if (scrollPos >= top && scrollPos < bottom) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                tabs.forEach(function(tab) {
+                    var href = tab.getAttribute('href');
+                    if (href === '#' + current) {
+                        tab.classList.add('active');
+                        tab.setAttribute('aria-selected', 'true');
+                    } else {
+                        tab.classList.remove('active');
+                        tab.setAttribute('aria-selected', 'false');
+                    }
+                });
+            }
+
+            // === SMOOTH SCROLL FOR ANCHOR LINKS ===
+            allAnchors.forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href').substring(1);
+                    var target = document.getElementById(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        var navbarHeight = navbar.offsetHeight;
+                        var tabHeight = tabBar ? tabBar.offsetHeight : 0;
+                        var top = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - tabHeight;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // === HAMBURGER MENU ===
+            function openDrawer() {
+                mobileDrawer.classList.add('open');
+                drawerOverlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawerFn() {
+                mobileDrawer.classList.remove('open');
+                drawerOverlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            if (hamburger) {
+                hamburger.addEventListener('click', openDrawer);
+            }
+            if (closeDrawer) {
+                closeDrawer.addEventListener('click', closeDrawerFn);
+            }
+            if (drawerOverlay) {
+                drawerOverlay.addEventListener('click', closeDrawerFn);
+            }
+
+            // Close drawer on link click
+            var drawerLinks = document.querySelectorAll('.drawer-link');
+            drawerLinks.forEach(function(link) {
+                link.addEventListener('click', closeDrawerFn);
+            });
+
+            // === INTERSECTION OBSERVER FADE-IN ===
+            if ('IntersectionObserver' in window) {
+                var fadeElements = document.querySelectorAll('.fade-in');
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                fadeElements.forEach(function(el) {
+                    observer.observe(el);
+                });
+            } else {
+                document.querySelectorAll('.fade-in').forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            // === INIT ===
+            handleScroll();
+            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('resize', updateTabTop);
+        });
+    </script>
+</body>
+</html>
