@@ -1,0 +1,69 @@
+# ============================================================
+# Security & Rewrite — Desa Plaosan
+# ============================================================
+
+# Protect config directory
+<Directory "config/">
+    Deny from all
+</Directory>
+
+# Protect database directory
+<Directory "database/">
+    Deny from all
+</Directory>
+
+# Protect includes directory
+<Directory "includes/">
+    Deny from all
+</Directory>
+
+# Protect admin partials
+<Directory "admin/partials/">
+    Deny from all
+</Directory>
+
+# Deny access to .htaccess itself
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to SQL files
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# PHP Error display off (production)
+php_flag display_errors off
+php_value error_reporting E_ALL & ~E_DEPRECATED & ~E_STRICT
+
+# URL Rewrite (optional, untuk pretty URL)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect /admin to /admin/index.php
+    RewriteRule ^admin/?$ admin/index.php [L]
+    
+    # Protect uploads from script execution
+    <FilesMatch "\.(php|phtml|php3|php4|php5|inc)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Compress
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>

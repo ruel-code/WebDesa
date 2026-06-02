@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="mountGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B6D11"/>
+      <stop offset="100%" stop-color="#27500A"/>
+    </linearGradient>
+    <linearGradient id="mountGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#639922"/>
+      <stop offset="100%" stop-color="#3B6D11"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="85" r="75" fill="#EAF3DE" opacity="0.6"/>
+  
+  <!-- Mountain back -->
+  <polygon points="40,130 80,55 110,85 140,50 172,130" fill="url(#mountGrad2)" opacity="0.7"/>
+  
+  <!-- Mountain front -->
+  <polygon points="25,130 75,60 120,100 155,65 185,130" fill="url(#mountGrad)"/>
+  
+  <!-- Snow cap -->
+  <polygon points="75,60 85,72 65,72" fill="#fff" opacity="0.5"/>
+  
+  <!-- Tree -->
+  <g transform="translate(125, 65)">
+    <rect x="-3" y="28" width="6" height="12" fill="#5D4037" rx="1"/>
+    <polygon points="0,-8 -18,14 18,14" fill="#3B6D11"/>
+    <polygon points="0,-20 -14,6 14,6" fill="#639922"/>
+    <polygon points="0,-30 -10,0 10,0" fill="#558B2F"/>
+  </g>
+  
+  <!-- Sun -->
+  <circle cx="55" cy="50" r="12" fill="#FFF8E1" opacity="0.8"/>
+  <circle cx="55" cy="50" r="8" fill="#FFECB3"/>
+  
+  <!-- Ground -->
+  <path d="M20,130 Q60,125 100,130 T180,130 L180,145 L20,145 Z" fill="#3B6D11" opacity="0.3"/>
+</svg>

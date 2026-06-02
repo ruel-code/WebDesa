@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparansi Anggaran — Desa Plaosan</title>
+    <meta name="description" content="Transparansi APBDes, realisasi belanja, dan dokumen anggaran Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/logo.png" type="image/svg+xml">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+
+    <style>
+        /* ===== PAGE HERO (MINI) ===== */
+        .page-hero {
+            background: var(--color-primary-lighter);
+            padding: 48px 0;
+            margin-top: 72px;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 1.75rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-sm);
+        }
+        .page-hero p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--space-lg);
+        }
+        .page-hero .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+        }
+        .badge-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #fff;
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: var(--color-bg-secondary);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .breadcrumb .container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+        .breadcrumb a {
+            color: var(--color-primary);
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: var(--color-text-muted);
+        }
+
+        /* ===== METRIC CARDS ===== */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+        }
+        .metric-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            padding: var(--space-xl);
+        }
+        .metric-card .metric-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+        }
+        .metric-card .metric-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .metric-card .metric-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin-top: var(--space-xs);
+        }
+        .metric-bar {
+            height: 6px;
+            background: var(--color-primary-lighter);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: var(--space-md);
+        }
+        .metric-bar .metric-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 1.2s ease;
+        }
+
+        /* ===== YEAR TABS ===== */
+        .tab-row {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            background: #fff;
+            color: var(--color-text-primary);
+            transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+        }
+        .tab-btn:hover {
+            border-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ===== RINCIAN PENDAPATAN ===== */
+        .rincian-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+        .rincian-card h3 {
+            font-size: 1.1rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--color-primary-lighter);
+        }
+        .rincian-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.92rem;
+        }
+        .rincian-row.total {
+            font-weight: 600;
+            border-top: 2px solid var(--color-primary);
+            border-bottom: none;
+            padding-top: 14px;
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+        .rincian-row .label {
+            color: var(--color-text-primary);
+        }
+        .rincian-row .value {
+            font-weight: 500;
+            color: var(--color-primary-dark);
+        }
+
+        /* ===== BELANJA BAR CHARTS ===== */
+        .bidang-sub {
+            font-size: 0.95rem;
+            color: var(--color-primary);
+            margin: var(--space-lg) 0 var(--space-md);
+            padding-left: var(--space-sm);
+            border-left: 3px solid var(--color-primary-light);
+        }
+        .chart-item.anggaran-bar {
+            margin-bottom: var(--space-md);
+        }
+        .chart-item.anggaran-bar .chart-label {
+            font-size: 0.88rem;
+        }
+        .chart-item.anggaran-bar .chart-bar {
+            height: 20px;
+        }
+        .chart-item.anggaran-bar .chart-fill {
+            width: 0%;
+            transition: width 0.8s ease-out;
+        }
+
+        /* ===== DOKUMEN CARDS ===== */
+        .dokumen-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+        }
+        .dokumen-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: var(--space-sm);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        .dokumen-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .dokumen-card .doc-icon {
+            color: var(--color-danger);
+        }
+        .dokumen-card .doc-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .dokumen-card .doc-size {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+        .dokumen-card .btn {
+            margin-top: var(--space-sm);
+        }
+
+        /* ===== DONUT CHART ===== */
+        .donut-section {
+            margin-top: var(--space-xl);
+        }
+        .donut-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+        .donut-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+        .donut-ring {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #3B6D11 0% 45%,
+                #185FA5 45% 70%,
+                #854F0B 70% 88%,
+                #A32D2D 88% 100%
+            );
+        }
+        .donut-hole {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.9rem;
+        }
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .legend-item .legend-pct {
+            color: var(--color-text-muted);
+            margin-left: auto;
+        }
+
+        /* ===== ARCHIVE MESSAGE ===== */
+        .archive-message {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-xl);
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        .archive-message i {
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+        .archive-message p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .metric-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .dokumen-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .donut-layout {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (min-width: 1025px) {
+            .dokumen-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav id="navbar" class="navbar scrolled" role="navigation" aria-label="Navigasi utama">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Desa Plaosan</span>
+                    <span class="logo-sub">Kec. Krucil, Kab. Probolinggo</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="profil.html" class="nav-link">Profil</a></li>
+                <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+                <li><a href="anggaran.html" class="nav-link active">Anggaran</a></li>
+                <li><a href="berita.html" class="nav-link">Berita</a></li>
+                <li><a href="index.html#pengaduan" class="nav-link">Pengaduan</a></li>
+                <li><a href="layanan.html" class="btn btn-primary btn-sm nav-cta">Masuk Layanan</a></li>
+            </ul>
+
+            <button id="hamburger" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button id="closeDrawer" class="drawer-close" aria-label="Tutup menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="index.html" class="drawer-link">Beranda</a></li>
+            <li><a href="profil.html" class="drawer-link">Profil</a></li>
+            <li><a href="layanan.html" class="drawer-link">Layanan</a></li>
+            <li><a href="anggaran.html" class="drawer-link">Anggaran</a></li>
+            <li><a href="berita.html" class="drawer-link">Berita</a></li>
+            <li><a href="index.html#pengaduan" class="drawer-link">Pengaduan</a></li>
+            <li><a href="layanan.html" class="btn btn-primary w-full text-center">Masuk Layanan</a></li>
+        </ul>
+    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <span>Transparansi Anggaran</span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Transparansi Anggaran Desa Plaosan</h1>
+            <p>Pengelolaan keuangan desa yang terbuka, akuntabel, dan dapat diakses seluruh warga</p>
+            <div class="badge-row">
+                <span class="badge-outline">APBDes 2025</span>
+                <span class="badge-outline">Diperbarui Juni 2025</span>
+                <span class="badge-outline">Data Resmi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION B: RINGKASAN KEUANGAN ===== -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Ringkasan Keuangan Desa</h2>
+                <p>Ikhtisar APBDes 2025 dan realisasi per semester I</p>
+            </div>
+            <div class="metric-grid">
+                <div class="metric-card fade-in">
+                    <div class="metric-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <span class="metric-number" style="color: var(--color-primary-dark);">Rp 1.250.000.000</span>
+                    <span class="metric-label">Anggaran Pendapatan &amp; Belanja Desa</span>
+                </div>
+                <div class="metric-card fade-in">
+                    <div class="metric-icon" style="background: #E8F0FE; color: var(--color-info);">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <span class="metric-number" style="color: var(--color-info);">Rp 757.000.000</span>
+                    <span class="metric-label">Per Juni 2025 (60,6%)</span>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 0%; background: var(--color-info);" data-width="60.6"></div>
+                    </div>
+                </div>
+                <div class="metric-card fade-in">
+                    <div class="metric-icon" style="background: #FFF8E1; color: var(--color-warning);">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <span class="metric-number" style="color: var(--color-warning);">Rp 493.000.000</span>
+                    <span class="metric-label">Belum terealisasi</span>
+                </div>
+                <div class="metric-card fade-in">
+                    <div class="metric-icon" style="background: #F3F4F6; color: var(--color-text-muted);">
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <span class="metric-number" style="color: var(--color-text-primary);">3 Sumber</span>
+                    <span class="metric-label">DD, ADD, PADes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION C: TABS TAHUN ANGGARAN ===== -->
+    <section class="section" style="background: var(--color-bg-primary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Rincian Anggaran Desa</h2>
+                <p>Pilih tahun anggaran untuk melihat detail</p>
+            </div>
+
+            <div class="tab-row fade-in">
+                <button class="tab-btn active" data-tab="tab-2025">2025</button>
+                <button class="tab-btn" data-tab="tab-2024">2024</button>
+                <button class="tab-btn" data-tab="tab-2023">2023</button>
+            </div>
+
+            <!-- Tab 2025 -->
+            <div id="tab-2025" class="tab-panel active">
+                <!-- Pendapatan -->
+                <div class="rincian-card fade-in">
+                    <h3>Pendapatan Desa 2025</h3>
+                    <div class="rincian-row">
+                        <span class="label">Dana Desa (DD)</span>
+                        <span class="value">Rp 850.000.000</span>
+                    </div>
+                    <div class="rincian-row">
+                        <span class="label">Alokasi Dana Desa (ADD)</span>
+                        <span class="value">Rp 320.000.000</span>
+                    </div>
+                    <div class="rincian-row">
+                        <span class="label">Pendapatan Asli Desa (PADes)</span>
+                        <span class="value">Rp 80.000.000</span>
+                    </div>
+                    <div class="rincian-row total">
+                        <span class="label">TOTAL PENDAPATAN</span>
+                        <span class="value">Rp 1.250.000.000</span>
+                    </div>
+                </div>
+
+                <!-- Belanja -->
+                <div class="rincian-card fade-in">
+                    <h3>Rincian Belanja Desa</h3>
+
+                    <h4 class="bidang-sub">Bidang Penyelenggaraan Pemerintahan</h4>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Penghasilan Tetap Perangkat</span>
+                            <span class="chart-value">Rp 180 jt — 100%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="100" style="background: #3B6D11;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Operasional Kantor</span>
+                            <span class="chart-value">Rp 45 jt — 78%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="78" style="background: #639922;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Peningkatan Kapasitas SDM</span>
+                            <span class="chart-value">Rp 22 jt — 45%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="45" style="background: #A32D2D;"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="bidang-sub">Bidang Pelaksanaan Pembangunan</h4>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Pembangunan Jalan Desa</span>
+                            <span class="chart-value">Rp 280 jt — 65%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="65" style="background: #854F0B;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Pembangunan Drainase</span>
+                            <span class="chart-value">Rp 95 jt — 40%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="40" style="background: #A32D2D;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Renovasi Balai Desa</span>
+                            <span class="chart-value">Rp 45 jt — 100%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="100" style="background: #3B6D11;"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="bidang-sub">Bidang Pemberdayaan Masyarakat</h4>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Pelatihan &amp; Penyuluhan</span>
+                            <span class="chart-value">Rp 55 jt — 70%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="70" style="background: #854F0B;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Pengembangan UMKM</span>
+                            <span class="chart-value">Rp 40 jt — 30%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="30" style="background: #A32D2D;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Program Posyandu</span>
+                            <span class="chart-value">Rp 35 jt — 85%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="85" style="background: #639922;"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="bidang-sub">Bidang Penanggulangan Kemiskinan</h4>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>BLT Dana Desa (87 KPM)</span>
+                            <span class="chart-value">Rp 95 jt — 50%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="50" style="background: #854F0B;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-item anggaran-bar">
+                        <div class="chart-label">
+                            <span>Bantuan Lansia &amp; Difabel</span>
+                            <span class="chart-value">Rp 28 jt — 75%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-fill" data-width="75" style="background: #639922;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFOGRAFIS DONUT -->
+                <div class="rincian-card donut-section fade-in">
+                    <h3>Proporsi Belanja per Bidang</h3>
+                    <div class="donut-layout">
+                        <div class="donut-wrapper">
+                            <div class="donut-ring"></div>
+                            <div class="donut-hole">Total<br>Rp 1.250 Juta</div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #3B6D11;"></span>
+                                <span>Pembangunan</span>
+                                <span class="legend-pct">45%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #185FA5;"></span>
+                                <span>Pemerintahan</span>
+                                <span class="legend-pct">25%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #854F0B;"></span>
+                                <span>Pemberdayaan</span>
+                                <span class="legend-pct">18%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #A32D2D;"></span>
+                                <span>Kemiskinan</span>
+                                <span class="legend-pct">12%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dokumen Resmi -->
+                <div class="rincian-card fade-in">
+                    <h3>Dokumen Resmi Anggaran</h3>
+                    <div class="dokumen-grid">
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">APBDes 2025</span>
+                            <span class="doc-size">PDF &bull; 1.2 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">Laporan Realisasi Semester I</span>
+                            <span class="doc-size">PDF &bull; 2.4 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">RKPDes 2025</span>
+                            <span class="doc-size">PDF &bull; 1.8 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">LPPDes 2024</span>
+                            <span class="doc-size">PDF &bull; 3.1 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">APBDes 2024</span>
+                            <span class="doc-size">PDF &bull; 1.5 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                        <div class="dokumen-card">
+                            <i data-lucide="file-text" size="36" class="doc-icon"></i>
+                            <span class="doc-name">APBDes 2023</span>
+                            <span class="doc-size">PDF &bull; 1.3 MB</span>
+                            <a href="#" class="btn btn-outline btn-sm">Unduh</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2024 -->
+            <div id="tab-2024" class="tab-panel">
+                <div class="archive-message fade-in">
+                    <i data-lucide="archive" size="48"></i>
+                    <p>Laporan tahun 2024 sedang diarsipkan</p>
+                    <a href="#" class="btn btn-primary">
+                        <i data-lucide="download" size="18"></i>
+                        Unduh PDF
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 2023 -->
+            <div id="tab-2023" class="tab-panel">
+                <div class="archive-message fade-in">
+                    <i data-lucide="archive" size="48"></i>
+                    <p>Laporan tahun 2023 sedang diarsipkan</p>
+                    <a href="#" class="btn btn-primary">
+                        <i data-lucide="download" size="18"></i>
+                        Unduh PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in">
+                    <div class="footer-brand">
+                        <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                        <div>
+                            <span class="footer-brand-title">Desa Plaosan</span>
+                            <span class="footer-brand-sub">Kec. Krucil, Kab. Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="footer-sosmed">
+                        <a href="#" class="sosmed-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Profil Desa</h4>
+                    <ul class="footer-links">
+                        <li><a href="profil.html">Sejarah</a></li>
+                        <li><a href="profil.html">Visi &amp; Misi</a></li>
+                        <li><a href="index.html#perangkat">Perangkat Desa</a></li>
+                        <li><a href="profil.html">Peta Desa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="layanan.html">Surat Domisili</a></li>
+                        <li><a href="layanan.html">SKTM</a></li>
+                        <li><a href="layanan.html">Surat Pengantar</a></li>
+                        <li><a href="layanan.html">Surat Kelahiran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="berita.html">Pengumuman</a></li>
+                        <li><a href="anggaran.html">Anggaran</a></li>
+                        <li><a href="#">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i data-lucide="map-pin" size="16"></i> Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</li>
+                        <li><i data-lucide="clock" size="16"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                        <li><i data-lucide="phone" size="16"></i> (0335) 456-7890</li>
+                        <li><i data-lucide="mail" size="16"></i> info@plaosan-probolinggo.desa.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pemerintah Desa Plaosan, Kec. Krucil, Kab. Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            /* ===== 1. STICKY NAVBAR ===== */
+            var navbar = document.getElementById('navbar');
+            function handleNavScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+            /* ===== 2. HAMBURGER / DRAWER ===== */
+            var hamburger = document.getElementById('hamburger');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+            var closeBtn = document.getElementById('closeDrawer');
+            var drawerLinks = document.querySelectorAll('.drawer-link');
+
+            function openDrawer() {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeDrawerFn() {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+            if (hamburger) hamburger.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawerFn);
+            if (overlay) overlay.addEventListener('click', closeDrawerFn);
+            drawerLinks.forEach(function (link) {
+                link.addEventListener('click', closeDrawerFn);
+            });
+
+            /* ===== 3. INTERSECTION OBSERVER — FADE IN ===== */
+            var fadeElements = document.querySelectorAll('.fade-in');
+            if ('IntersectionObserver' in window) {
+                var fadeObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            fadeObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                fadeElements.forEach(function (el) {
+                    fadeObserver.observe(el);
+                });
+            } else {
+                fadeElements.forEach(function (el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            /* ===== 4. YEAR TABS ===== */
+            var tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    tabBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    var panels = document.querySelectorAll('.tab-panel');
+                    panels.forEach(function (p) { p.classList.remove('active'); });
+                    var target = document.getElementById(btn.getAttribute('data-tab'));
+                    if (target) target.classList.add('active');
+                });
+            });
+
+            /* ===== 5. BAR CHART ANIMATION ON SCROLL ===== */
+            var chartFills = document.querySelectorAll('.anggaran-bar .chart-fill');
+            if ('IntersectionObserver' in window && chartFills.length > 0) {
+                var chartObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            var fill = entry.target;
+                            var width = fill.getAttribute('data-width');
+                            if (width) {
+                                fill.style.width = width + '%';
+                            }
+                            chartObserver.unobserve(fill);
+                        }
+                    });
+                }, { threshold: 0.2 });
+                chartFills.forEach(function (fill) {
+                    fill.style.width = '0%';
+                    chartObserver.observe(fill);
+                });
+            } else {
+                chartFills.forEach(function (fill) {
+                    var width = fill.getAttribute('data-width');
+                    if (width) fill.style.width = width + '%';
+                });
+            }
+
+            /* ===== METRIC BAR ANIMATION ===== */
+            var metricFills = document.querySelectorAll('.metric-fill');
+            if ('IntersectionObserver' in window && metricFills.length > 0) {
+                var metricObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            var fill = entry.target;
+                            var width = fill.getAttribute('data-width');
+                            if (width) {
+                                fill.style.width = width + '%';
+                            }
+                            metricObserver.unobserve(fill);
+                        }
+                    });
+                }, { threshold: 0.3 });
+                metricFills.forEach(function (fill) {
+                    fill.style.width = '0%';
+                    metricObserver.observe(fill);
+                });
+            } else {
+                metricFills.forEach(function (fill) {
+                    var width = fill.getAttribute('data-width');
+                    if (width) fill.style.width = width + '%';
+                });
+            }
+
+            /* ===== 6. ACTIVE NAV LINK DETECTION ===== */
+            var navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(function (link) {
+                if (link.getAttribute('href') === 'anggaran.html' || link.getAttribute('href') === window.location.pathname.split('/').pop()) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

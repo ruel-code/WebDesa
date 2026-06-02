@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Wilayah — Desa Plaosan | Kec. Krucil, Kab. Probolinggo</title>
+    <meta name="description" content="Peta wilayah Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo — 11 dusun, informasi lokasi, dan cara menuju desa.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/logo.png" type="image/svg+xml">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+
+    <style>
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: 12px 0;
+        }
+        .breadcrumb .container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-fast);
+        }
+        .breadcrumb a:hover {
+            color: var(--color-primary);
+        }
+        .breadcrumb > .container > span {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+        .breadcrumb > .container > span:last-child {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* ===== PAGE HERO MINI ===== */
+        .page-hero {
+            background: var(--color-primary-lighter);
+            padding: 48px 0;
+            margin-top: 72px;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 1.75rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+        }
+        .page-hero p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== MAP ===== */
+        #map {
+            height: 350px;
+            border-radius: var(--radius-lg);
+            z-index: 1;
+            background: var(--color-bg-secondary);
+        }
+
+        /* ===== GREEN DUSUN MARKER ===== */
+        .dusun-marker {
+            background: none !important;
+            border: none !important;
+        }
+        .dusun-dot {
+            width: 14px;
+            height: 14px;
+            background: #2E7D32;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* ===== INFORMASI LOKASI ===== */
+        .lokasi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+        }
+        .lokasi-card .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+        }
+        .lokasi-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-md);
+            color: var(--color-text-primary);
+        }
+        .lokasi-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+        .lokasi-detail i {
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .lokasi-card .btn {
+            margin-top: var(--space-md);
+        }
+        .lokasi-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        .lokasi-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+        .lokasi-list li i {
+            flex-shrink: 0;
+            margin-top: 4px;
+            color: var(--color-primary);
+        }
+
+        /* ===== TABLE DUSUN ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+        }
+        .dusun-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .dusun-table thead {
+            background: var(--color-primary-dark);
+            color: #fff;
+        }
+        .dusun-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .dusun-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-primary);
+        }
+        .dusun-table tbody tr:nth-child(even) {
+            background: var(--color-bg-secondary);
+        }
+        .dusun-table tbody tr:hover {
+            background: var(--color-primary-lighter);
+        }
+        .dusun-table td:first-child {
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            #map {
+                height: 500px;
+            }
+            .lokasi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="navbar scrolled" role="navigation" aria-label="Navigasi utama">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Desa Plaosan</span>
+                    <span class="logo-sub">Kec. Krucil, Kab. Probolinggo</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="profil.html" class="nav-link active">Profil</a></li>
+                <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+                <li><a href="anggaran.html" class="nav-link">Anggaran</a></li>
+                <li><a href="berita.html" class="nav-link">Berita</a></li>
+                <li><a href="index.html#pengaduan" class="nav-link">Pengaduan</a></li>
+                <li><a href="layanan.html" class="btn btn-primary btn-sm nav-cta">Masuk Layanan</a></li>
+            </ul>
+
+            <button id="hamburger" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button id="closeDrawer" class="drawer-close" aria-label="Tutup menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="index.html" class="drawer-link">Beranda</a></li>
+            <li><a href="profil.html" class="drawer-link active">Profil</a></li>
+            <li><a href="layanan.html" class="drawer-link">Layanan</a></li>
+            <li><a href="anggaran.html" class="drawer-link">Anggaran</a></li>
+            <li><a href="berita.html" class="drawer-link">Berita</a></li>
+            <li><a href="index.html#pengaduan" class="drawer-link">Pengaduan</a></li>
+            <li><a href="layanan.html" class="btn btn-primary w-full text-center">Masuk Layanan</a></li>
+        </ul>
+    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <a href="profil.html">Profil Desa</a>
+            <span>/</span>
+            <span>Peta Desa</span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO MINI ===== -->
+    <div class="page-hero">
+        <div class="container">
+            <h1>Peta Wilayah Desa Plaosan</h1>
+            <p>Kecamatan Krucil, Kabupaten Probolinggo — 11 Dusun</p>
+        </div>
+    </div>
+
+    <!-- ===== SECTION: PETA INTERAKTIF ===== -->
+    <section id="peta-interaktif" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Peta Interaktif</h2>
+                <p>Jelajahi wilayah Desa Plaosan dan 11 dusun melalui peta interaktif</p>
+            </div>
+            <div id="map" class="fade-in"></div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION: INFORMASI LOKASI ===== -->
+    <section id="informasi-lokasi" class="section" style="background: var(--color-bg-secondary); padding-top: 0;">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Informasi Lokasi</h2>
+                <p>Alamat, jam layanan, dan cara menuju Desa Plaosan</p>
+            </div>
+            <div class="lokasi-grid">
+                <div class="card lokasi-card fade-in">
+                    <div class="card-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);">
+                        <i data-lucide="building"></i>
+                    </div>
+                    <h3>Alamat Kantor Desa</h3>
+                    <div class="lokasi-detail">
+                        <i data-lucide="map-pin" size="16"></i>
+                        <span>Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</span>
+                    </div>
+                    <div class="lokasi-detail">
+                        <i data-lucide="clock" size="16"></i>
+                        <span>Senin–Jumat 08.00–15.00 WIB</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Desa+Plaosan+Krucil+Probolinggo" target="_blank" class="btn btn-primary" rel="noopener">
+                        <i data-lucide="external-link" size="16"></i>
+                        Buka di Google Maps
+                    </a>
+                </div>
+                <div class="card lokasi-card fade-in">
+                    <div class="card-icon" style="background: #E8F0FE; color: var(--color-info);">
+                        <i data-lucide="route"></i>
+                    </div>
+                    <h3>Cara Menuju Desa</h3>
+                    <ul class="lokasi-list">
+                        <li><i data-lucide="arrow-right" size="14"></i> Dari Probolinggo kota: ±45 km via Paiton, arah Krucil pegunungan</li>
+                        <li><i data-lucide="arrow-right" size="14"></i> Dari Lumajang: ±55 km via jalur selatan</li>
+                        <li><i data-lucide="arrow-right" size="14"></i> Dari Besuki: ±35 km via jalur utara Krucil</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION: DAFTAR 11 DUSUN ===== -->
+    <section id="daftar-dusun" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Daftar Dusun Desa Plaosan</h2>
+                <p>11 dusun yang menjadi bagian dari wilayah Desa Plaosan</p>
+            </div>
+            <div class="table-wrapper fade-in">
+                <table class="dusun-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Dusun</th>
+                            <th>Kepala Dusun</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Krajan</td><td>Hapiyanto</td><td>Pusat pemerintahan</td></tr>
+                        <tr><td>2</td><td>Tenggir</td><td>Saleh</td><td>—</td></tr>
+                        <tr><td>3</td><td>Mandeti</td><td>Huda</td><td>—</td></tr>
+                        <tr><td>4</td><td>Brigaan</td><td>Budin</td><td>—</td></tr>
+                        <tr><td>5</td><td>Sosoan</td><td>Maskur</td><td>—</td></tr>
+                        <tr><td>6</td><td>Panembahan</td><td>Hadi Romli</td><td>—</td></tr>
+                        <tr><td>7</td><td>Lapangan</td><td>Maksum</td><td>—</td></tr>
+                        <tr><td>8</td><td>Plaosan 2</td><td>Nur Salam</td><td>—</td></tr>
+                        <tr><td>9</td><td>Sumber Alim</td><td>Muhammad Hasim</td><td>—</td></tr>
+                        <tr><td>10</td><td>Sawah Kembang</td><td>Faridatus Syuhada</td><td>—</td></tr>
+                        <tr><td>11</td><td>Bengketan</td><td>Jhery Ainul Ghaffar</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in">
+                    <div class="footer-brand">
+                        <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                        <div>
+                            <span class="footer-brand-title">Desa Plaosan</span>
+                            <span class="footer-brand-sub">Kec. Krucil, Kab. Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="footer-sosmed">
+                        <a href="#" class="sosmed-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Profil Desa</h4>
+                    <ul class="footer-links">
+                        <li><a href="profil.html">Sejarah</a></li>
+                        <li><a href="profil.html">Visi &amp; Misi</a></li>
+                        <li><a href="index.html#perangkat">Perangkat Desa</a></li>
+                        <li><a href="peta.html">Peta Desa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="layanan.html">Surat Domisili</a></li>
+                        <li><a href="layanan.html">SKTM</a></li>
+                        <li><a href="layanan.html">Surat Pengantar</a></li>
+                        <li><a href="layanan.html">Surat Kelahiran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="berita.html">Pengumuman</a></li>
+                        <li><a href="anggaran.html">Anggaran</a></li>
+                        <li><a href="#">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i data-lucide="map-pin" size="16"></i> Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</li>
+                        <li><i data-lucide="clock" size="16"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                        <li><i data-lucide="phone" size="16"></i> (0335) 456-7890</li>
+                        <li><i data-lucide="mail" size="16"></i> info@plaosan-probolinggo.desa.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pemerintah Desa Plaosan, Kec. Krucil, Kab. Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Lucide icons initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // ===== STICKY NAVBAR =====
+        (function() {
+            var navbar = document.getElementById('navbar');
+            function onScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+
+        // ===== HAMBURGER MENU DRAWER =====
+        (function() {
+            var hamburger = document.getElementById('hamburger');
+            var closeBtn = document.getElementById('closeDrawer');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+            function openDrawer() {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+            }
+            function closeDrawer() {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+            hamburger.addEventListener('click', openDrawer);
+            closeBtn.addEventListener('click', closeDrawer);
+            overlay.addEventListener('click', closeDrawer);
+        })();
+
+        // ===== INTERSECTION OBSERVER — FADE-IN =====
+        (function() {
+            var els = document.querySelectorAll('.fade-in');
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                els.forEach(function(el) { observer.observe(el); });
+            } else {
+                els.forEach(function(el) { el.classList.add('visible'); });
+            }
+        })();
+
+        // ===== LEAFLET MAP =====
+        (function() {
+            var mapEl = document.getElementById('map');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            // Koordinat pusat Desa Plaosan (perkiraan)
+            var centerLat = -7.9167;
+            var centerLng = 113.1500;
+
+            var map = L.map('map', {
+                center: [centerLat, centerLng],
+                zoom: 14,
+                zoomControl: true
+            });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            // Marker utama — Kantor Desa
+            var mainMarker = L.marker([centerLat, centerLng]).addTo(map);
+            mainMarker.bindPopup(
+                '<strong>Kantor Desa Plaosan</strong><br>' +
+                'Kec. Krucil, Kab. Probolinggo<br>' +
+                'Kepala Desa: Tosan'
+            ).openPopup();
+
+            // CATATAN: Koordinat dusun di bawah adalah perkiraan. Sesuaikan dengan koordinat GPS aktual setiap dusun.
+            var dusunData = [
+                { name: 'Krajan',       lat: -0.002, lng:  0.003, kadus: 'Hapiyanto' },
+                { name: 'Tenggir',      lat: -0.008, lng:  0.006, kadus: 'Saleh' },
+                { name: 'Mandeti',      lat:  0.005, lng: -0.004, kadus: 'Huda' },
+                { name: 'Brigaan',      lat:  0.010, lng:  0.008, kadus: 'Budin' },
+                { name: 'Sosoan',       lat: -0.006, lng: -0.009, kadus: 'Maskur' },
+                { name: 'Panembahan',   lat:  0.003, lng:  0.012, kadus: 'Hadi Romli' },
+                { name: 'Lapangan',     lat: -0.012, lng: -0.003, kadus: 'Maksum' },
+                { name: 'Plaosan 2',    lat:  0.008, lng: -0.010, kadus: 'Nur Salam' },
+                { name: 'Sumber Alim',  lat: -0.010, lng:  0.010, kadus: 'Muhammad Hasim' },
+                { name: 'Sawah Kembang',lat:  0.006, lng:  0.006, kadus: 'Faridatus Syuhada' },
+                { name: 'Bengketan',    lat: -0.004, lng: -0.012, kadus: 'Jhery Ainul Ghaffar' }
+            ];
+
+            var greenIcon = L.divIcon({
+                className: 'dusun-marker',
+                html: '<div class="dusun-dot"></div>',
+                iconSize: [14, 14],
+                iconAnchor: [7, 7],
+                popupAnchor: [0, -10]
+            });
+
+            dusunData.forEach(function(d) {
+                L.marker([centerLat + d.lat, centerLng + d.lng], { icon: greenIcon })
+                    .addTo(map)
+                    .bindPopup('<strong>Dusun ' + d.name + '</strong><br>Kadus: ' + d.kadus);
+            });
+        })();
+
+        // ===== ACTIVE NAV LINK =====
+        (function() {
+            var current = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(function(link) {
+                var href = link.getAttribute('href').split('#')[0].split('/').pop() || 'index.html';
+                if (href === current) {
+                    link.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.drawer-link').forEach(function(link) {
+                var href = link.getAttribute('href').split('#')[0].split('/').pop() || 'index.html';
+                if (href === current) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Pengumuman — Desa Plaosan</title>
+    <meta name="description" content="Informasi terkini kegiatan dan pengumuman resmi Desa Plaosan, Kecamatan Krucil, Kabupaten Probolinggo.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <link rel="icon" href="img/logo.png" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+
+    <style>
+        /* ===== PAGE HERO MINI ===== */
+        .page-hero {
+            background: var(--color-primary-lighter);
+            padding: 48px 0;
+            margin-top: 72px;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 1.75rem;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-sm);
+        }
+        .page-hero p {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: var(--color-bg-secondary);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-top: 72px;
+        }
+        .breadcrumb .container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--color-text-secondary);
+        }
+        .breadcrumb a {
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: var(--color-text-muted);
+        }
+
+        /* ===== FILTER & SEARCH ===== */
+        .filter-section {
+            padding: var(--space-xl) 0 var(--space-lg);
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+            max-width: 360px;
+        }
+        .search-wrapper input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1px solid #D1D5DB;
+            border-radius: var(--radius-full);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .search-wrapper input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(59, 109, 17, 0.15);
+        }
+        .search-wrapper .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            pointer-events: none;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-tab {
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--color-bg-secondary);
+            color: var(--color-text-secondary);
+            transition: background var(--transition-fast), color var(--transition-fast);
+        }
+        .filter-tab.active {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .filter-tab:hover:not(.active) {
+            background: #e5e7eb;
+        }
+
+        /* ===== FEATURED ARTICLE ===== */
+        .featured-berita {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        .featured-berita .featured-img {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary-lighter);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .featured-berita .featured-img .badge {
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+        }
+        .featured-berita .featured-body {
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .featured-berita .featured-body h2 {
+            font-size: 1.25rem;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-sm);
+            line-height: 1.35;
+        }
+        .featured-berita .featured-body .berita-date {
+            margin-bottom: var(--space-sm);
+        }
+        .featured-berita .featured-author {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+        .featured-berita .featured-body p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+        .featured-berita .featured-body .berita-link {
+            font-size: 0.95rem;
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin-top: var(--space-xl);
+            flex-wrap: wrap;
+        }
+        .pagination-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            background: #fff;
+            color: var(--color-text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+        }
+        .pagination-btn:hover {
+            border-color: var(--color-primary);
+        }
+        .pagination-btn.active {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .featured-berita {
+                flex-direction: row;
+            }
+            .featured-berita .featured-img {
+                width: 400px;
+                height: auto;
+                min-height: 220px;
+            }
+            .featured-berita .featured-body h2 {
+                font-size: 1.35rem;
+            }
+        }
+        @media (min-width: 1025px) {
+            .page-hero h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* stagger delay extension for 12 cards */
+        .berita-grid .fade-in:nth-child(7) { transition-delay: 0s; }
+        .berita-grid .fade-in:nth-child(8) { transition-delay: 0.1s; }
+        .berita-grid .fade-in:nth-child(9) { transition-delay: 0.2s; }
+        .berita-grid .fade-in:nth-child(10) { transition-delay: 0.3s; }
+        .berita-grid .fade-in:nth-child(11) { transition-delay: 0.4s; }
+        .berita-grid .fade-in:nth-child(12) { transition-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav id="navbar" class="navbar scrolled" role="navigation" aria-label="Navigasi utama">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Desa Plaosan</span>
+                    <span class="logo-sub">Kec. Krucil, Kab. Probolinggo</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="profil.html" class="nav-link">Profil</a></li>
+                <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+                <li><a href="anggaran.html" class="nav-link">Anggaran</a></li>
+                <li><a href="berita.html" class="nav-link active">Berita</a></li>
+                <li><a href="index.html#pengaduan" class="nav-link">Pengaduan</a></li>
+                <li><a href="layanan.html" class="btn btn-primary btn-sm nav-cta">Masuk Layanan</a></li>
+            </ul>
+
+            <button id="hamburger" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button id="closeDrawer" class="drawer-close" aria-label="Tutup menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="index.html" class="drawer-link">Beranda</a></li>
+            <li><a href="profil.html" class="drawer-link">Profil</a></li>
+            <li><a href="layanan.html" class="drawer-link">Layanan</a></li>
+            <li><a href="anggaran.html" class="drawer-link">Anggaran</a></li>
+            <li><a href="berita.html" class="drawer-link">Berita</a></li>
+            <li><a href="index.html#pengaduan" class="drawer-link">Pengaduan</a></li>
+            <li><a href="layanan.html" class="btn btn-primary w-full text-center">Masuk Layanan</a></li>
+        </ul>
+    </div>
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <span>Berita & Pengumuman</span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Berita & Pengumuman</h1>
+            <p>Informasi terkini kegiatan dan pengumuman resmi Desa Plaosan</p>
+        </div>
+    </section>
+
+    <!-- ===== FILTER & SEARCH ===== -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="search-wrapper">
+                    <i data-lucide="search" size="18" class="search-icon"></i>
+                    <input type="text" id="searchBerita" placeholder="Cari berita..." autocomplete="off">
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">Semua</button>
+                    <button class="filter-tab" data-category="kegiatan">Kegiatan</button>
+                    <button class="filter-tab" data-category="pengumuman">Pengumuman</button>
+                    <button class="filter-tab" data-category="infrastruktur">Infrastruktur</button>
+                    <button class="filter-tab" data-category="bantuan">Bantuan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BERITA SECTION ===== -->
+    <section class="section berita-section" style="padding-top: 0;">
+        <div class="container">
+
+            <!-- Featured Article -->
+            <article class="featured-berita fade-in">
+                <div class="featured-img">
+                    <i data-lucide="newspaper" size="48" style="color: var(--color-primary-light); opacity: 0.5;"></i>
+                    <span class="badge badge-kegiatan">Kegiatan</span>
+                </div>
+                <div class="featured-body">
+                    <span class="berita-date"><i data-lucide="calendar" size="14"></i> 15 Januari 2025</span>
+                    <h2>Musyawarah Desa Penetapan APBDes Tahun Anggaran 2025 Desa Plaosan Berjalan Lancar dan Demokratis</h2>
+                    <span class="featured-author">Oleh: Admin Desa Plaosan</span>
+                    <p>Musyawarah Desa yang dihadiri oleh perangkat desa, BPD, LPMD, tokoh masyarakat, dan perwakilan warga dari 11 dusun se-Desa Plaosan berlangsung dengan tertib dan demokratis. Dalam musyawarah tersebut, disepakati postur APBDes Tahun Anggaran 2025 dengan total pendapatan sebesar Rp2.850.000.000 yang dialokasikan untuk berbagai program pembangunan, pemberdayaan masyarakat, dan operasional pemerintahan desa. Seluruh elemen masyarakat turut berpartisipasi aktif dalam memberikan masukan demi kemajuan Desa Plaosan yang lebih baik.</p>
+                    <a href="#" class="berita-link">Baca Selengkapnya <i data-lucide="arrow-right" size="16"></i></a>
+                </div>
+            </article>
+
+            <!-- Grid Berita -->
+            <div class="berita-grid">
+
+                <!-- 1. Kegiatan -->
+                <article class="berita-card card-hover fade-in" data-category="kegiatan">
+                    <div class="berita-img" style="background: var(--color-primary-lighter);">
+                        <i data-lucide="image" size="40" style="color: var(--color-primary-light); opacity: 0.5;"></i>
+                        <span class="badge badge-kegiatan">Kegiatan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 20 Januari 2025</span>
+                        <h3>Gotong Royong Perbaikan Jalan Dusun Krajan Diikuti Ratusan Warga</h3>
+                        <p>Ratusan warga Dusun Krajan bergotong royong memperbaiki jalan rusak sepanjang 800 meter dengan semangat kebersamaan yang tinggi.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 2. Pengumuman -->
+                <article class="berita-card card-hover fade-in" data-category="pengumuman">
+                    <div class="berita-img" style="background: #FFF8E1;">
+                        <i data-lucide="image" size="40" style="color: var(--color-warning); opacity: 0.5;"></i>
+                        <span class="badge badge-pengumuman">Pengumuman</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 18 Januari 2025</span>
+                        <h3>Jadwal Pelayanan Administrasi Kependudukan Bulan Februari 2025</h3>
+                        <p>Kantor Desa Plaosan merilis jadwal pelayanan administrasi kependudukan untuk bulan Februari 2025 bagi seluruh warga.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 3. Infrastruktur -->
+                <article class="berita-card card-hover fade-in" data-category="infrastruktur">
+                    <div class="berita-img" style="background: #E8F0FE;">
+                        <i data-lucide="image" size="40" style="color: var(--color-info); opacity: 0.5;"></i>
+                        <span class="badge badge-infrastruktur">Infrastruktur</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 14 Januari 2025</span>
+                        <h3>Pembangunan Drainase Dusun Tenggir Tahap II Resmi Dimulai</h3>
+                        <p>Proyek pembangunan drainase di Dusun Tenggir memasuki tahap II dengan panjang 600 meter untuk mengatasi genangan air.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 4. Bantuan -->
+                <article class="berita-card card-hover fade-in" data-category="bantuan">
+                    <div class="berita-img" style="background: #FDE8E8;">
+                        <i data-lucide="image" size="40" style="color: var(--color-danger); opacity: 0.5;"></i>
+                        <span class="badge" style="background: var(--color-danger); color: #fff; font-size: 0.7rem; padding: 3px 10px;">Bantuan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 10 Januari 2025</span>
+                        <h3>Penyaluran BLT Dana Desa Triwulan Pertama 2025 untuk 87 KPM Desa Plaosan</h3>
+                        <p>Pemerintah Desa Plaosan menyalurkan Bantuan Langsung Tunai (BLT) Dana Desa triwulan pertama 2025 kepada 87 keluarga penerima manfaat.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 5. Kegiatan -->
+                <article class="berita-card card-hover fade-in" data-category="kegiatan">
+                    <div class="berita-img" style="background: var(--color-primary-lighter);">
+                        <i data-lucide="image" size="40" style="color: var(--color-primary-light); opacity: 0.5;"></i>
+                        <span class="badge badge-kegiatan">Kegiatan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 7 Januari 2025</span>
+                        <h3>Pelatihan Budidaya Sayuran Organik untuk Kelompok Tani Desa Plaosan</h3>
+                        <p>Kelompok tani Desa Plaosan mengikuti pelatihan budidaya sayuran organik yang diselenggarakan oleh penyuluh pertanian lapangan.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 6. Pengumuman -->
+                <article class="berita-card card-hover fade-in" data-category="pengumuman">
+                    <div class="berita-img" style="background: #FFF8E1;">
+                        <i data-lucide="image" size="40" style="color: var(--color-warning); opacity: 0.5;"></i>
+                        <span class="badge badge-pengumuman">Pengumuman</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 3 Januari 2025</span>
+                        <h3>Pengumuman Hasil Seleksi Perangkat Desa Plaosan Tahun 2025</h3>
+                        <p>Panitia seleksi perangkat desa telah merampungkan seluruh tahapan seleksi dan mengumumkan hasilnya kepada masyarakat Desa Plaosan.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 7. Kegiatan -->
+                <article class="berita-card card-hover fade-in" data-category="kegiatan">
+                    <div class="berita-img" style="background: var(--color-primary-lighter);">
+                        <i data-lucide="image" size="40" style="color: var(--color-primary-light); opacity: 0.5;"></i>
+                        <span class="badge badge-kegiatan">Kegiatan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 22 Desember 2024</span>
+                        <h3>Peringatan Hari Ibu di Desa Plaosan Diisi dengan Lomba Memasak dan Bazar UMKM</h3>
+                        <p>Peringatan Hari Ibu ke-96 di Desa Plaosan berlangsung meriah dengan berbagai lomba dan pameran produk UMKM warga.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 8. Infrastruktur -->
+                <article class="berita-card card-hover fade-in" data-category="infrastruktur">
+                    <div class="berita-img" style="background: #E8F0FE;">
+                        <i data-lucide="image" size="40" style="color: var(--color-info); opacity: 0.5;"></i>
+                        <span class="badge badge-infrastruktur">Infrastruktur</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 18 Desember 2024</span>
+                        <h3>Penerangan Jalan Dusun Mandeti Kini Terang Berkat Program PJUTS 2024</h3>
+                        <p>Program Penerangan Jalan Umum Tenaga Surya (PJUTS) telah terpasang di sepanjang jalan utama Dusun Mandeti.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 9. Bantuan -->
+                <article class="berita-card card-hover fade-in" data-category="bantuan">
+                    <div class="berita-img" style="background: #FDE8E8;">
+                        <i data-lucide="image" size="40" style="color: var(--color-danger); opacity: 0.5;"></i>
+                        <span class="badge" style="background: var(--color-danger); color: #fff; font-size: 0.7rem; padding: 3px 10px;">Bantuan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 14 Desember 2024</span>
+                        <h3>Pembagian Sembako Hari Raya untuk Lansia dan Warga Kurang Mampu Desa Plaosan</h3>
+                        <p>Pemerintah Desa Plaosan mendistribusikan paket sembako kepada lansia dan warga kurang mampu menjelang hari raya.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 10. Kegiatan -->
+                <article class="berita-card card-hover fade-in" data-category="kegiatan">
+                    <div class="berita-img" style="background: var(--color-primary-lighter);">
+                        <i data-lucide="image" size="40" style="color: var(--color-primary-light); opacity: 0.5;"></i>
+                        <span class="badge badge-kegiatan">Kegiatan</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 9 Desember 2024</span>
+                        <h3>Turnamen Voli Antar Dusun Se-Desa Plaosan Sukses Digelar</h3>
+                        <p>Turnamen bola voli antar dusun se-Desa Plaosan berlangsung meriah dengan partisipasi 11 tim dari seluruh dusun.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 11. Infrastruktur -->
+                <article class="berita-card card-hover fade-in" data-category="infrastruktur">
+                    <div class="berita-img" style="background: #E8F0FE;">
+                        <i data-lucide="image" size="40" style="color: var(--color-info); opacity: 0.5;"></i>
+                        <span class="badge badge-infrastruktur">Infrastruktur</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 5 Desember 2024</span>
+                        <h3>Rehabilitasi Balai Desa Plaosan Selesai, Siap Digunakan Warga</h3>
+                        <p>Proyek rehabilitasi Balai Desa Plaosan telah rampung dan kini dapat digunakan kembali untuk berbagai kegiatan masyarakat.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+                <!-- 12. Pengumuman -->
+                <article class="berita-card card-hover fade-in" data-category="pengumuman">
+                    <div class="berita-img" style="background: #FFF8E1;">
+                        <i data-lucide="image" size="40" style="color: var(--color-warning); opacity: 0.5;"></i>
+                        <span class="badge badge-pengumuman">Pengumuman</span>
+                    </div>
+                    <div class="berita-body">
+                        <span class="berita-date"><i data-lucide="calendar" size="14"></i> 1 Desember 2024</span>
+                        <h3>Imbauan Protokol Kesehatan Jelang Musim Penghujan 2024/2025</h3>
+                        <p>Pemerintah Desa Plaosan mengimbau seluruh warga untuk meningkatkan kewaspadaan terhadap penyakit musim penghujan.</p>
+                        <a href="#" class="berita-link">Baca selengkapnya <i data-lucide="arrow-right" size="14"></i></a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled>← Sebelumnya</button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">Selanjutnya →</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-in">
+                    <div class="footer-brand">
+                        <img src="img/logo.png" alt="Logo Desa Plaosan" class="logo-img">
+                        <div>
+                            <span class="footer-brand-title">Desa Plaosan</span>
+                            <span class="footer-brand-sub">Kec. Krucil, Kab. Probolinggo</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Pusat informasi dan pelayanan digital Desa Plaosan, Kecamatan Krucil. Berkomitmen memberikan pelayanan terbaik bagi seluruh masyarakat.</p>
+                    <div class="footer-sosmed">
+                        <a href="#" class="sosmed-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="sosmed-link" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Profil Desa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Sejarah</a></li>
+                        <li><a href="#">Visi & Misi</a></li>
+                        <li><a href="index.html#perangkat">Perangkat Desa</a></li>
+                        <li><a href="#">Peta Desa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Surat Domisili</a></li>
+                        <li><a href="#">SKTM</a></li>
+                        <li><a href="#">Surat Pengantar</a></li>
+                        <li><a href="#">Surat Kelahiran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="berita.html">Pengumuman</a></li>
+                        <li><a href="anggaran.html">Anggaran</a></li>
+                        <li><a href="#">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-in">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i data-lucide="map-pin" size="16"></i> Jl. Raya Plaosan, Desa Plaosan, Kec. Krucil, Kab. Probolinggo, Jawa Timur</li>
+                        <li><i data-lucide="clock" size="16"></i> Senin–Jumat, 08.00–15.00 WIB</li>
+                        <li><i data-lucide="phone" size="16"></i> (0335) 456-7890</li>
+                        <li><i data-lucide="mail" size="16"></i> info@plaosan-probolinggo.desa.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pemerintah Desa Plaosan, Kec. Krucil, Kab. Probolinggo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            var navbar = document.getElementById('navbar');
+
+            function handleNavScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+            var hamburger = document.getElementById('hamburger');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+            var closeBtn = document.getElementById('closeDrawer');
+            var drawerLinks = document.querySelectorAll('.drawer-link');
+
+            function openDrawer() {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawerFn() {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            if (hamburger) hamburger.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawerFn);
+            if (overlay) overlay.addEventListener('click', closeDrawerFn);
+            drawerLinks.forEach(function (link) {
+                link.addEventListener('click', closeDrawerFn);
+            });
+
+            var fadeElements = document.querySelectorAll('.fade-in');
+            if ('IntersectionObserver' in window) {
+                var fadeObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            fadeObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                fadeElements.forEach(function (el) {
+                    fadeObserver.observe(el);
+                });
+            } else {
+                fadeElements.forEach(function (el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            var filterTabs = document.querySelectorAll('.filter-tab');
+            var beritaCards = document.querySelectorAll('.berita-card');
+
+            filterTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    filterTabs.forEach(function (t) { t.classList.remove('active'); });
+                    this.classList.add('active');
+                    var category = this.getAttribute('data-category') || 'all';
+                    beritaCards.forEach(function (card) {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            card.style.opacity = '1';
+                        } else {
+                            card.style.display = 'none';
+                            card.style.opacity = '0';
+                        }
+                    });
+                });
+            });
+
+            var searchInput = document.getElementById('searchBerita');
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    var query = this.value.toLowerCase().trim();
+                    beritaCards.forEach(function (card) {
+                        var title = card.querySelector('h3');
+                        if (!title) return;
+                        var text = title.textContent.toLowerCase();
+                        if (text.indexOf(query) !== -1) {
+                            card.style.display = 'block';
+                            card.style.opacity = '1';
+                        } else {
+                            card.style.display = 'none';
+                            card.style.opacity = '0';
+                        }
+                    });
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+                anchor.addEventListener('click', function (e) {
+                    var href = this.getAttribute('href');
+                    if (!href || href === '#' || href.charAt(0) !== '#') return;
+                    var target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    var offset = navbar ? navbar.offsetHeight : 80;
+                    var targetPos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                });
+            });
+
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
